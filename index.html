@@ -3,51 +3,65 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>QA & DSAT Dashboard – CSKH Zalo Ads</title>
+<title>QA Daily &amp; DSAT 100% Dashboard – CSKH Zalo Ads</title>
 <style>
   :root {
-    --bg: #f3f6fb; --card: #ffffff; --navy: #14365d; --blue: #0068ff;
+    --bg: #f1f5f9; --card: #ffffff; --navy: #14365d; --blue: #0068ff;
     --teal: #0ea5a4; --green: #16a34a; --amber: #d97706; --red: #dc2626;
-    --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --slate: #475569; --text: #1e293b; --muted: #64748b; --border: #e2e8f0;
+    --hl: #eff6ff;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
-  header { background: linear-gradient(135deg, #0f2947, #0052cc); color: #fff; padding: 18px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
-  header h1 { margin: 0; font-size: 20px; letter-spacing: 0.2px; }
-  header .sub { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); font-size: 13px; }
+  header { background: linear-gradient(135deg, #0f2947, #0052cc); color: #fff; padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  header h1 { margin: 0; font-size: 19px; letter-spacing: 0.2px; }
+  header .sub { font-size: 12px; opacity: 0.88; margin-top: 4px; }
   .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .controls label { font-size: 12px; opacity: 0.9; }
-  .controls select { padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.15); color: #fff; font-weight: 600; cursor: pointer; }
+  .controls label { font-size: 12px; opacity: 0.95; display: flex; align-items: center; gap: 6px; }
+  .controls select, .btn { padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.32); background: rgba(255,255,255,0.16); color: #fff; font-weight: 600; cursor: pointer; font-size: 12px; }
   .controls select option { color: var(--text); background: #fff; }
-  .tabs { display: flex; gap: 8px; padding: 14px 28px 0; background: #fff; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
-  .tab { padding: 10px 18px; border: none; background: transparent; font-size: 14px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
+  .btn.light { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+  .btn.light.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .tabs { display: flex; gap: 4px; padding: 10px 24px 0; background: #fff; border-bottom: 1px solid var(--border); flex-wrap: wrap; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 6px rgba(15,23,42,0.04); }
+  .tab { padding: 10px 16px; border: none; background: transparent; font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; }
   .tab.active { color: var(--blue); border-bottom-color: var(--blue); }
-  main { padding: 22px 28px 48px; max-width: 1440px; margin: 0 auto; }
-  .hidden { display: none; }
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-bottom: 20px; }
-  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); }
-  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
-  .kpi .val { font-size: 26px; font-weight: 700; margin: 6px 0 4px; color: var(--navy); }
+  main { padding: 18px 24px 52px; max-width: 1520px; margin: 0 auto; }
+  .hidden { display: none !important; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 12px 14px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); border-top: 3px solid var(--blue); }
+  .kpi .lbl { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .kpi .val { font-size: 24px; font-weight: 800; margin: 5px 0 3px; color: var(--navy); }
   .kpi .hint { font-size: 11px; color: var(--muted); }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(490px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); margin-bottom: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 14px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .toolbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .search-input { padding: 5px 10px; border: 1px solid var(--border); border-radius: 7px; font-size: 12px; min-width: 210px; }
+  .table-wrap { overflow-x: auto; max-height: 460px; border: 1px solid var(--border); border-radius: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+  td.nowrap, th.nowrap { white-space: nowrap; }
+  th { background: #14365d; color: #fff; font-weight: 700; position: sticky; top: 0; z-index: 2; white-space: nowrap; }
+  td.num, th.num { text-align: center; white-space: nowrap; }
+  tr:hover td { background: #f8fbff; }
+  tr.total-row td { background: #e8eef7; font-weight: 800; color: var(--navy); border-top: 2px solid #94a3b8; }
+  tr.hl-row td { background: #dbeafe !important; font-weight: 700; }
+  td.hl-col, th.hl-col { background: #eff6ff; color: #0052cc; font-weight: 700; }
+  th.hl-col { background: #0052cc; color: #fff; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
   .b-ok { background: #dcfce7; color: #166534; }
   .b-warn { background: #fef3c7; color: #92400e; }
   .b-bad { background: #fee2e2; color: #991b1b; }
   .b-info { background: #e0f2fe; color: #075985; }
-  .row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 16px; margin-bottom: 18px; }
-  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: 0 1px 3px rgba(15,23,42,0.04); margin-bottom: 18px; }
-  .card h2 { margin: 0 0 12px; font-size: 15px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; }
-  .table-wrap { overflow-x: auto; max-height: 440px; }
-  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
-  th { background: #f8fafc; font-weight: 700; color: var(--navy); position: sticky; top: 0; z-index: 1; }
-  td.num, th.num { text-align: center; }
-  tr:hover td { background: #f8fbff; }
-  .bar-bg { width: 110px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
-  .bar-fill { height: 100%; border-radius: 999px; }
+  .b-muted { background: #f1f5f9; color: #475569; }
   .svg-box { width: 100%; overflow-x: auto; }
-  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--muted); flex-wrap: wrap; }
   .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; background: var(--c); vertical-align: middle; }
+  .sub-nav { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; background: #fff; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); align-items: center; }
+  .sub-nav span { font-size: 12px; font-weight: 700; color: var(--navy); margin-right: 4px; }
+  .anchor-pill { padding: 4px 9px; border-radius: 6px; background: #f1f5f9; color: var(--navy); text-decoration: none; font-size: 11.5px; font-weight: 600; border: 1px solid var(--border); cursor: pointer; }
+  .anchor-pill:hover, .anchor-pill.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  .sec-tag { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: #e0f2fe; color: #075985; }
 </style>
 </head>
 <body>
@@ -60,27 +74,165 @@
     <label>Agent:
       <select id="agentSelect"></select>
     </label>
-    <label>Phạm vi tuần:
+    <label>Tuần hiển thị (55 tuần):
       <select id="weekMode">
         <option value="active">Các tuần có dữ liệu</option>
         <option value="all55">Đủ 55 tuần (50/2026 – 52/2027)</option>
       </select>
     </label>
+    <button class="btn" id="hideZeroBtn" onclick="toggleZeroRows()">Hiện cả dòng = 0</button>
   </div>
 </header>
 
 <div class="tabs">
-  <button class="tab active" onclick="switchTab('overview', this)">1. Tiến độ 55 Tuần theo Agent</button>
-  <button class="tab" onclick="switchTab('qa', this)">2. Báo cáo Daily QA (Sheet 7)</button>
-  <button class="tab" onclick="switchTab('dsat', this)">3. Báo cáo DSAT 100% (Sheet 8)</button>
+  <button class="tab active" onclick="switchTab('s7', this)">1. Báo cáo Daily QA (Sheet 7: A–H &amp; 4 Biểu đồ)</button>
+  <button class="tab" onclick="switchTab('s8', this)">2. Báo cáo DSAT 100% (Sheet 8: A–G &amp; 3 Biểu đồ)</button>
+  <button class="tab" onclick="switchTab('w55', this)">3. Theo dõi 55 Tuần theo Từng Agent (I1–I8 &amp; H1–H8)</button>
 </div>
 
 <main>
-  <section id="tab-overview">
-    <div class="kpi-grid" id="kpiGrid"></div>
+  <!-- TAB 1: SHEET 7 -->
+  <section id="tab-s7">
+    <div class="sub-nav">
+      <span>Nhảy nhanh Sheet 7:</span>
+      <a class="anchor-pill" href="#s7-charts">4 Biểu đồ</a>
+      <a class="anchor-pill" href="#s7-A">A. KPI Tổng quan</a>
+      <a class="anchor-pill" href="#s7-B">B. Theo Kênh</a>
+      <a class="anchor-pill" href="#s7-C">C. 6 Nhân sự CS</a>
+      <a class="anchor-pill" href="#s7-D">D. Pareto 8 Tiêu chí</a>
+      <a class="anchor-pill" href="#s7-E">E. Xu hướng 5 Tuần</a>
+      <a class="anchor-pill" href="#s7-F">F. 22 Mã lỗi (Tuần/Tháng)</a>
+      <a class="anchor-pill" href="#s7-G">G. Ma trận Error Code × Agent</a>
+      <a class="anchor-pill" href="#s7-H">H. Quy trình Cấp 3</a>
+    </div>
+
+    <div class="kpi-grid" id="s7KpiGrid"></div>
+
+    <div id="s7-charts">
+      <div class="row-2">
+        <div class="card">
+          <h2><span>Biểu đồ 1: Điểm QA TB (%) &amp; % Đạt QA theo 6 Nhân sự CS</span>
+            <div class="legend"><span style="--c:#0068ff">Điểm QA TB (%)</span><span style="--c:#16a34a">% Đạt QA</span></div>
+          </h2>
+          <div class="svg-box" id="s7Chart1"></div>
+        </div>
+        <div class="card">
+          <h2><span>Biểu đồ 2: Tỷ lệ Có lỗi (P1 + P2 + No) theo 8 Tiêu chí Scorecard</span></h2>
+          <div class="svg-box" id="s7Chart2"></div>
+        </div>
+      </div>
+      <div class="row-2">
+        <div class="card">
+          <h2><span>Biểu đồ 3: Xu hướng Chất lượng Daily QA 5 tuần gần nhất</span>
+            <div class="legend"><span style="--c:#0068ff">Điểm QA TB (%)</span><span style="--c:#16a34a">% Đạt QA</span><span style="--c:#f59e0b">Số Audit</span></div>
+          </h2>
+          <div class="svg-box" id="s7Chart3"></div>
+        </div>
+        <div class="card">
+          <h2><span>Biểu đồ 4: Tổng lượt phát sinh theo Mã lỗi (Error Code)</span></h2>
+          <div class="svg-box" id="s7Chart4"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="s7-A"><h2><span id="s7TitleA"></span><span class="sec-tag">Sheet 7 · A</span></h2><div class="table-wrap" id="s7TableA"></div></div>
+    <div class="row-2">
+      <div class="card" id="s7-B"><h2><span id="s7TitleB"></span><span class="sec-tag">Sheet 7 · B</span></h2><div class="table-wrap" id="s7TableB"></div></div>
+      <div class="card" id="s7-E"><h2><span id="s7TitleE"></span><span class="sec-tag">Sheet 7 · E</span></h2><div class="table-wrap" id="s7TableE"></div></div>
+    </div>
+    <div class="card" id="s7-C"><h2><span id="s7TitleC"></span><span class="sec-tag">Sheet 7 · C</span></h2><div class="table-wrap" id="s7TableC"></div></div>
+    <div class="card" id="s7-D"><h2><span id="s7TitleD"></span><span class="sec-tag">Sheet 7 · D</span></h2><div class="table-wrap" id="s7TableD"></div></div>
+    <div class="card" id="s7-F"><h2><span id="s7TitleF"></span><span class="sec-tag">Sheet 7 · F</span></h2><div class="table-wrap" id="s7TableF"></div></div>
+    <div class="card" id="s7-G"><h2><span id="s7TitleG"></span><span class="sec-tag">Sheet 7 · G</span></h2><div class="table-wrap" id="s7TableG"></div></div>
+    <div class="card" id="s7-H">
+      <h2>
+        <span id="s7TitleH"></span>
+        <div class="toolbar">
+          <input class="search-input" id="searchS7H" placeholder="Tìm quy trình / lỗi cấp 3..." oninput="renderS7H()" />
+          <span class="sec-tag">Sheet 7 · H (45 quy trình)</span>
+        </div>
+      </h2>
+      <div class="table-wrap" id="s7TableH"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SHEET 8 -->
+  <section id="tab-s8" class="hidden">
+    <div class="sub-nav">
+      <span>Nhảy nhanh Sheet 8:</span>
+      <a class="anchor-pill" href="#s8-charts">3 Biểu đồ</a>
+      <a class="anchor-pill" href="#s8-A">A. Tổng quan &amp; SLA</a>
+      <a class="anchor-pill" href="#s8-B">B. Owner chịu trách nhiệm</a>
+      <a class="anchor-pill" href="#s8-C">C. DSAT 6 Nhân sự</a>
+      <a class="anchor-pill" href="#s8-D">D. Theo Kênh</a>
+      <a class="anchor-pill" href="#s8-E1">E1. Level 1</a>
+      <a class="anchor-pill" href="#s8-E2">E2. Level 2</a>
+      <a class="anchor-pill" href="#s8-E3">E3. 40 Lý do Level 3</a>
+      <a class="anchor-pill" href="#s8-F">F. Freshdesk Cấp 1</a>
+      <a class="anchor-pill" href="#s8-G">G. Quy trình Cấp 3</a>
+    </div>
+
+    <div class="kpi-grid" id="s8KpiGrid"></div>
+
+    <div id="s8-charts">
+      <div class="row-2">
+        <div class="card">
+          <h2><span>Biểu đồ 1: Phân định lỗi DSAT thuộc về ai (Owner)</span></h2>
+          <div class="svg-box" id="s8Chart1"></div>
+        </div>
+        <div class="card">
+          <h2><span>Biểu đồ 2: DSAT theo 6 Nhân sự CS (Lỗi Agent thật vs Miễn trừ)</span>
+            <div class="legend"><span style="--c:#dc2626">Lỗi Agent (Có)</span><span style="--c:#f59e0b">Ngoài kiểm soát</span><span style="--c:#94a3b8">Bấm nhầm (Invalid)</span></div>
+          </h2>
+          <div class="svg-box" id="s8Chart2"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2><span>Biểu đồ 3: Phân bổ DSAT theo Nhóm nguyên nhân Level 2</span></h2>
+        <div class="svg-box" id="s8Chart3"></div>
+      </div>
+    </div>
+
+    <div class="card" id="s8-A"><h2><span id="s8TitleA"></span><span class="sec-tag">Sheet 8 · A</span></h2><div class="table-wrap" id="s8TableA"></div></div>
+    <div class="row-2">
+      <div class="card" id="s8-B"><h2><span id="s8TitleB"></span><span class="sec-tag">Sheet 8 · B</span></h2><div class="table-wrap" id="s8TableB"></div></div>
+      <div class="card" id="s8-C"><h2><span id="s8TitleC"></span><span class="sec-tag">Sheet 8 · C</span></h2><div class="table-wrap" id="s8TableC"></div></div>
+    </div>
+    <div class="row-2">
+      <div class="card" id="s8-D"><h2><span id="s8TitleD"></span><span class="sec-tag">Sheet 8 · D</span></h2><div class="table-wrap" id="s8TableD"></div></div>
+      <div class="card" id="s8-E1"><h2><span id="s8TitleE1"></span><span class="sec-tag">Sheet 8 · E1</span></h2><div class="table-wrap" id="s8TableE1"></div></div>
+    </div>
+    <div class="row-2">
+      <div class="card" id="s8-E2"><h2><span id="s8TitleE2"></span><span class="sec-tag">Sheet 8 · E2</span></h2><div class="table-wrap" id="s8TableE2"></div></div>
+      <div class="card" id="s8-F"><h2><span id="s8TitleF"></span><span class="sec-tag">Sheet 8 · F</span></h2><div class="table-wrap" id="s8TableF"></div></div>
+    </div>
+    <div class="card" id="s8-E3">
+      <h2>
+        <span id="s8TitleE3"></span>
+        <div class="toolbar">
+          <input class="search-input" id="searchS8E3" placeholder="Tìm lý do DSAT Level 3..." oninput="renderS8E3()" />
+          <span class="sec-tag">Sheet 8 · E3 (40 lý do)</span>
+        </div>
+      </h2>
+      <div class="table-wrap" id="s8TableE3"></div>
+    </div>
+    <div class="card" id="s8-G">
+      <h2>
+        <span id="s8TitleG"></span>
+        <div class="toolbar">
+          <input class="search-input" id="searchS8G" placeholder="Tìm quy trình DSAT cấp 3..." oninput="renderS8G()" />
+          <span class="sec-tag">Sheet 8 · G (45 quy trình)</span>
+        </div>
+      </h2>
+      <div class="table-wrap" id="s8TableG"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: 55 WEEKS I1-I8 & H1-H8 -->
+  <section id="tab-w55" class="hidden">
     <div class="card">
       <h2>
-        <span>Xu hướng QA Score %, % Đạt QA, % CSAT &amp; % DSAT qua các tuần</span>
+        <span>Xu hướng 55 Tuần của <strong id="w55AgentLbl" style="color:var(--blue)"></strong></span>
         <div class="legend">
           <span style="--c:#0068ff">QA Score (%)</span>
           <span style="--c:#16a34a">% Đạt QA</span>
@@ -88,250 +240,633 @@
           <span style="--c:#dc2626">% DSAT</span>
         </div>
       </h2>
-      <div class="svg-box" id="trendChart"></div>
+      <div class="svg-box" id="w55TrendChart"></div>
     </div>
-    <div class="card">
-      <h2>Bảng theo dõi chi tiết theo Tuần (<span id="tblEntityLbl"></span>)</h2>
-      <div class="table-wrap"><table id="weeklyTable"></table></div>
-    </div>
-  </section>
 
-  <section id="tab-qa" class="hidden">
-    <div class="row-2">
-      <div class="card">
-        <h2>Xếp hạng 6 Nhân sự CS (Daily QA)</h2>
-        <div class="table-wrap"><table id="agentQaTable"></table></div>
-      </div>
-      <div class="card">
-        <h2>Chất lượng theo Kênh tiếp nhận</h2>
-        <div class="table-wrap"><table id="channelTable"></table></div>
-      </div>
+    <div class="sub-nav">
+      <span>Chọn nhóm bảng 55 tuần:</span>
+      <button class="anchor-pill active" id="w55Filter-all" onclick="setW55Group('all', this)">Tất cả 16 bảng (I1–I8 &amp; H1–H8)</button>
+      <button class="anchor-pill" id="w55Filter-s7" onclick="setW55Group('s7', this)">Sheet 7: Daily QA (I1–I8)</button>
+      <button class="anchor-pill" id="w55Filter-s8" onclick="setW55Group('s8', this)">Sheet 8: Khảo sát &amp; DSAT (H1–H8)</button>
     </div>
-    <div class="row-2">
-      <div class="card">
-        <h2>Pareto 8 Tiêu chí Scorecard (Zero N/A)</h2>
-        <div class="table-wrap"><table id="criteriaTable"></table></div>
-      </div>
-      <div class="card">
-        <h2>Top Mã lỗi Error Code phát sinh</h2>
-        <div class="table-wrap"><table id="errorTable"></table></div>
-      </div>
-    </div>
-  </section>
 
-  <section id="tab-dsat" class="hidden">
-    <div class="kpi-grid" id="dsatKpis"></div>
-    <div class="row-2">
-      <div class="card">
-        <h2>DSAT theo 6 Nhân sự CS (Tách Lỗi Agent vs Miễn trừ)</h2>
-        <div class="table-wrap"><table id="agentDsatTable"></table></div>
-      </div>
-      <div class="card">
-        <h2>Phân định Chủ thể chịu trách nhiệm (Owner) &amp; Level 1</h2>
-        <div class="table-wrap"><table id="ownerTable"></table></div>
-      </div>
-    </div>
     <div class="card">
-      <h2>Chi tiết Lý do DSAT Level 3 phát sinh</h2>
-      <div class="table-wrap"><table id="dsatL3Table"></table></div>
+      <h2><span>Bảng tổng hợp cá nhân / Toàn Team theo Tuần (<span id="w55SummaryLbl"></span>)</span><span class="sec-tag">Tổng hợp từ I1–I7 &amp; H1–H7</span></h2>
+      <div class="table-wrap" id="w55SummaryTable"></div>
     </div>
+
+    <div id="w55Matrices"></div>
   </section>
 </main>
 
 <script>
-const DATA = {"generatedAt":"2026-12-09 10:14","currentWeek":51,"currentYear":2026,"teamKpi":{"totalAudit":8,"targetWeek":196,"passRate":0.625,"qaScore":0.74031249999999993,"reviewSla":0.66666666666666663,"coachSla":0.66666666666666663,"dsatTotal":6,"dsatSla":0.83333333333333337,"dsatAgent":2,"dsatUnctl":3,"dsatInv":1},"weekly":[{"year":2026,"week":50,"label":"50/2026","entities":{"Toàn Team":{"audit":4,"qaScore":0.848125,"passQa":0.75,"errCnt":5,"surveys":3,"csat45":0,"csatPct":null,"dsatCnt":3,"dsatPct":1,"dsatAg":2},"Hanhkdm":{"audit":1,"qaScore":1,"passQa":1,"errCnt":0,"surveys":1,"csat45":0,"csatPct":null,"dsatCnt":1,"dsatPct":1,"dsatAg":0},"Duyentk":{"audit":1,"qaScore":0.90999999999999992,"passQa":1,"errCnt":2,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":1,"qaScore":0.5275,"passQa":null,"errCnt":2,"surveys":1,"csat45":0,"csatPct":null,"dsatCnt":1,"dsatPct":1,"dsatAg":1},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":1,"qaScore":0.95500000000000007,"passQa":1,"errCnt":1,"surveys":1,"csat45":0,"csatPct":null,"dsatCnt":1,"dsatPct":1,"dsatAg":1},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2026,"week":51,"label":"51/2026","entities":{"Toàn Team":{"audit":3,"qaScore":0.54999999999999993,"passQa":0.33333333333333331,"errCnt":5,"surveys":3,"csat45":0,"csatPct":null,"dsatCnt":3,"dsatPct":1,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":1,"csat45":0,"csatPct":null,"dsatCnt":1,"dsatPct":1,"dsatAg":0},"Tuyenvm":{"audit":1,"qaScore":0.70999999999999985,"passQa":null,"errCnt":2,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":1,"qaScore":0.94,"passQa":1,"errCnt":1,"surveys":1,"csat45":0,"csatPct":null,"dsatCnt":1,"dsatPct":1,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":1,"qaScore":null,"passQa":null,"errCnt":2,"surveys":1,"csat45":0,"csatPct":null,"dsatCnt":1,"dsatPct":1,"dsatAg":0}}},{"year":2026,"week":52,"label":"52/2026","entities":{"Toàn Team":{"audit":1,"qaScore":0.87999999999999989,"passQa":1,"errCnt":2,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":1,"qaScore":0.87999999999999989,"passQa":1,"errCnt":2,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":1,"label":"1/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":2,"label":"2/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":3,"label":"3/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":4,"label":"4/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":5,"label":"5/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":6,"label":"6/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":7,"label":"7/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":8,"label":"8/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":9,"label":"9/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":10,"label":"10/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":11,"label":"11/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":12,"label":"12/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":13,"label":"13/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":14,"label":"14/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":15,"label":"15/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":16,"label":"16/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":17,"label":"17/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":18,"label":"18/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":19,"label":"19/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":20,"label":"20/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":21,"label":"21/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":22,"label":"22/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":23,"label":"23/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":24,"label":"24/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":25,"label":"25/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":26,"label":"26/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":27,"label":"27/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":28,"label":"28/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":29,"label":"29/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":30,"label":"30/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":31,"label":"31/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":32,"label":"32/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":33,"label":"33/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":34,"label":"34/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":35,"label":"35/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":36,"label":"36/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":37,"label":"37/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":38,"label":"38/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":39,"label":"39/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":40,"label":"40/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":41,"label":"41/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":42,"label":"42/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":43,"label":"43/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":44,"label":"44/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":45,"label":"45/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":46,"label":"46/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":47,"label":"47/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":48,"label":"48/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":49,"label":"49/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":50,"label":"50/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":51,"label":"51/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}},{"year":2027,"week":52,"label":"52/2027","entities":{"Toàn Team":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Hanhkdm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Duyentk":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tuyenvm":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Mylch":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Baodq3":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0},"Tultc5":{"audit":0,"qaScore":null,"passQa":null,"errCnt":0,"surveys":0,"csat45":0,"csatPct":null,"dsatCnt":0,"dsatPct":null,"dsatAg":0}}}],"agents":[{"name":"Hanhkdm","status":"Chính thức","risk":"Chuẩn","quota":30,"audit":1,"passCnt":1,"failCnt":0,"afCnt":0,"qaScore":1,"passQa":1,"errCnt":0,"action":"Xuất sắc (Chuẩn mẫu)","dsatTot":1,"dsat1":0,"dsat2":1,"dsatAgent":0,"dsatUnctl":1,"dsatInv":0},{"name":"Duyentk","status":"Chính thức","risk":"Trung bình","quota":33,"audit":1,"passCnt":1,"failCnt":0,"afCnt":0,"qaScore":0.90999999999999992,"passQa":1,"errCnt":2,"action":"Đạt chuẩn","dsatTot":1,"dsat1":0,"dsat2":1,"dsatAgent":0,"dsatUnctl":1,"dsatInv":0},{"name":"Tuyenvm","status":"Theo dõi đặc biệt","risk":"Cao","quota":35,"audit":2,"passCnt":0,"failCnt":2,"afCnt":0,"qaScore":0.61874999999999991,"passQa":null,"errCnt":4,"action":"Cần Coaching 1:1","dsatTot":1,"dsat1":1,"dsat2":0,"dsatAgent":1,"dsatUnctl":0,"dsatInv":0},{"name":"Mylch","status":"Chính thức","risk":"Chuẩn","quota":30,"audit":1,"passCnt":1,"failCnt":0,"afCnt":0,"qaScore":0.94,"passQa":1,"errCnt":1,"action":"Đạt chuẩn","dsatTot":1,"dsat1":1,"dsat2":0,"dsatAgent":0,"dsatUnctl":0,"dsatInv":1},{"name":"Baodq3","status":"Chính thức","risk":"Trung bình","quota":33,"audit":1,"passCnt":1,"failCnt":0,"afCnt":0,"qaScore":0.95500000000000007,"passQa":1,"errCnt":1,"action":"Xuất sắc (Chuẩn mẫu)","dsatTot":1,"dsat1":1,"dsat2":0,"dsatAgent":1,"dsatUnctl":0,"dsatInv":0},{"name":"Tultc5","status":"Newbie (\u003c2 tháng)","risk":"Cao","quota":35,"audit":2,"passCnt":1,"failCnt":0,"afCnt":1,"qaScore":0.43999999999999995,"passQa":0.5,"errCnt":4,"action":"Kèm cặp khẩn (Auto-Fail)","dsatTot":1,"dsat1":1,"dsat2":0,"dsatAgent":0,"dsatUnctl":1,"dsatInv":0}],"channels":[{"channel":"Hotline","audit":4,"passQa":0.5,"qaScore":0.590625,"dsatTot":2,"dsatAgent":1},{"channel":"Chat Zalo OA/FB","audit":2,"passQa":1,"qaScore":0.92499999999999993,"dsatTot":2,"dsatAgent":0},{"channel":"Email/Portal","audit":2,"passQa":0.5,"qaScore":0.855,"dsatTot":2,"dsatAgent":1}],"criteria":[{"code":"TC-01","name":"Tiếp nhận đúng SLA, Chào chuẩn \u0026 Quản lý nhịp độ tương tác","weight":0.15,"yes":6,"p1":1,"p2":1,"no":0,"errPct":0.25,"alert":"Theo dõi sát"},{"code":"TC-02","name":"Thái độ phục vụ, Đồng cảm \u0026 Kiểm soát cảm xúc","weight":0.1,"yes":8,"p1":0,"p2":0,"no":0,"errPct":null,"alert":"Ổn định"},{"code":"TC-03","name":"Ngôn từ chuẩn mực, Trình bày rõ ràng \u0026 Không hỏi lặp","weight":0.1,"yes":7,"p1":1,"p2":0,"no":0,"errPct":0.125,"alert":"Ổn định"},{"code":"TC-04","name":"Tóm tắt kết quả, Kết thúc chuẩn \u0026 Mời khảo sát CSAT","weight":0.05,"yes":7,"p1":1,"p2":0,"no":0,"errPct":0.125,"alert":"Ổn định"},{"code":"TC-05","name":"Khai thác dữ kiện, Chẩn đoán đúng \u0026 Giải pháp/Workaround chuẩn KB","weight":0.2,"yes":4,"p1":3,"p2":0,"no":1,"errPct":0.5,"alert":"CẦN ĐÀO TẠO LẠI"},{"code":"TC-06","name":"Truyền đạt lưu ý, Không hứa sai \u0026 Xử lý dứt điểm (FCR) / Phối hợp team","weight":0.2,"yes":3,"p1":2,"p2":1,"no":2,"errPct":0.625,"alert":"CẦN ĐÀO TẠO LẠI"},{"code":"TC-07","name":"Điền đầy đủ thuộc tính Khách hàng, Mô tả \u0026 Link QC trên Freshdesk","weight":0.1,"yes":6,"p1":2,"p2":0,"no":0,"errPct":0.25,"alert":"Theo dõi sát"},{"code":"TC-08","name":"Phân loại đúng Vấn đề 3 cấp, Merge Primary \u0026 Trạng thái/Hướng theo dõi","weight":0.1,"yes":7,"p1":0,"p2":0,"no":1,"errPct":0.125,"alert":"Ổn định"}],"errors":[{"code":"ERR-01 | Trễ SLA tiếp nhận (Call \u003e5s / Chat \u003e=5p / Email quá SLA)","group":"TC-01 SLA \u0026 Nhịp","total":0,"sev":"Trung bình","topAg":"-"},{"code":"ERR-02 | Quên chào chuẩn / Thiếu xưng tên / Không xin SĐT TKQC","group":"TC-01 SLA \u0026 Nhịp","total":0,"sev":"Nhẹ","topAg":"-"},{"code":"ERR-03 | Vi phạm Hold \u003e2p / Dead air \u003e10s / Chat im lặng \u003e10p","group":"TC-01 SLA \u0026 Nhịp","total":2,"sev":"Trung bình","topAg":"Tuyenvm (1)"},{"code":"ERR-04 | Thiếu đồng cảm / Thái độ khô, cộc lốc / Ngắt lời KH","group":"TC-02 Thái độ","total":0,"sev":"Cao","topAg":"-"},{"code":"ERR-05 | Dùng từ viết tắt (ko, dc, qc...), teencode hoặc sai chính tả","group":"TC-03 Ngôn từ","total":1,"sev":"Nhẹ","topAg":"Duyentk (1)"},{"code":"ERR-06 | Trình bày lan man / Không đọc lịch sử nên hỏi lặp thông tin","group":"TC-03 Ngôn từ","total":0,"sev":"Trung bình","topAg":"-"},{"code":"ERR-07 | Quên tóm tắt / Quên hỏi còn hỗ trợ / Quên mời CSAT hoặc cúp vội","group":"TC-04 Kết thúc","total":0,"sev":"Nhẹ","topAg":"-"},{"code":"ERR-08 | Khai thác thiếu dữ kiện đầu vào (ảnh lỗi, UNC, Link QC...)","group":"TC-05 Nghiệp vụ","total":0,"sev":"Trung bình","topAg":"-"},{"code":"ERR-09 | Chẩn đoán sai bản chất / Tư vấn sai KB (Duyệt, CPC/CPF, VAT, Admin)","group":"TC-05 Nghiệp vụ","total":0,"sev":"Cao","topAg":"-"},{"code":"ERR-10 | Bỏ sót Workaround chuẩn KB (Mini Page page.ads.zalo.me...)","group":"TC-05 Nghiệp vụ","total":2,"sev":"Cao","topAg":"Tuyenvm (1)"},{"code":"ERR-11 | Thiếu cảnh báo/lưu ý quan trọng (sửa QC, đổi trang đích...)","group":"TC-06 Lưu ý \u0026 FCR","total":2,"sev":"Trung bình","topAg":"Duyentk (1)"},{"code":"ERR-12 | Hứa sai cam kết (hứa giờ duyệt, hứa hoàn tiền sai Điều 5.4)","group":"TC-06 Lưu ý \u0026 FCR","total":1,"sev":"Cao","topAg":"Tuyenvm (1)"},{"code":"ERR-13 | Đẩy việc mất FCR / Private Note chuyển team sơ sài","group":"TC-06 Lưu ý \u0026 FCR","total":1,"sev":"Trung bình","topAg":"Tultc5 (1)"},{"code":"ERR-14 | Sai/thiếu SĐT TKQC (84+), Ngành hàng, Nguồn hoặc Tiêu đề","group":"TC-07 Freshdesk","total":0,"sev":"Nhẹ","topAg":"-"},{"code":"ERR-15 | Thiếu Mô tả 2 nội dung hoặc thiếu Link QC / Lý do từ chối","group":"TC-07 Freshdesk","total":1,"sev":"Trung bình","topAg":"Tuyenvm (1)"},{"code":"ERR-16 | Chọn sai Vấn đề 3 cấp / Lạm dụng \u0027Vấn đề khác\u0027/\u0027Không XĐ nhu cầu\u0027","group":"TC-08 Freshdesk","total":1,"sev":"Trung bình","topAg":"Tultc5 (1)"},{"code":"ERR-17 | Quên Merge vé trùng / Merge ngược Primary","group":"TC-08 Freshdesk","total":0,"sev":"Trung bình","topAg":"-"},{"code":"ERR-18 | Chọn sai Trạng thái ticket hoặc sai Hướng theo dõi","group":"TC-08 Freshdesk","total":0,"sev":"Trung bình","topAg":"-"},{"code":"ERR-AF1 | Thái độ xúc phạm / Mắng chửi / Cúp máy ngang (AF-01)","group":"Auto-Fail","total":0,"sev":"Điểm liệt","topAg":"-"},{"code":"ERR-AF2 | Lộ thông tin bảo mật TKQC / Private Note (AF-02)","group":"Auto-Fail","total":0,"sev":"Điểm liệt","topAg":"-"},{"code":"ERR-AF3 | Gian lận chỉ số / Đóng vé né DSAT / Gắn sai nhãn (AF-03)","group":"Auto-Fail","total":1,"sev":"Điểm liệt","topAg":"Tultc5 (1)"},{"code":"ERR-AF4 | Hướng dẫn lách luật / Cam kết tài chính sai gây thiệt hại (AF-04)","group":"Auto-Fail","total":0,"sev":"Điểm liệt","topAg":"-"}],"owners":[{"owner":"Agent CSKH","total":2,"star1":2,"star2":0},{"owner":"Team Duyệt / Chính sách","total":2,"star1":0,"star2":2},{"owner":"Hệ thống / Tech \u0026 Product","total":0,"star1":0,"star2":0},{"owner":"Kế toán / Ngân hàng","total":1,"star1":1,"star2":0},{"owner":"Direct / NA / Agency","total":0,"star1":0,"star2":0},{"owner":"Khách hàng","total":1,"star1":1,"star2":0}],"dsatL1":[{"name":"1. Lỗi Agent (Controllable)","total":2,"star1":2,"star2":0},{"name":"2. Quy trình \u0026 Chính sách (Uncontrollable)","total":1,"star1":0,"star2":1},{"name":"3. Hệ thống \u0026 Sản phẩm (Uncontrollable)","total":1,"star1":1,"star2":0},{"name":"4. Phối hợp Team liên quan (Uncontrollable)","total":1,"star1":0,"star2":1},{"name":"5. Khách hàng \u0026 Khảo sát (Uncontrollable/Invalid)","total":1,"star1":1,"star2":0}],"dsatL3":[{"l3":"1.1.2 Bỏ sót workaround KB (Mini Page page.ads.zalo.me, ẩn danh...)","l2":"1.1 Sai kiến thức / Tư vấn sai SOP","isAg":"Có - Lỗi Agent (Controllable)","owner":"Agent CSKH","total":1},{"l3":"1.4.1 Hứa mốc giờ duyệt QC hoặc cam kết chắc chắn được duyệt/hoàn tiền","l2":"1.4 Hứa sai cam kết / Thiếu lưu ý","isAg":"Có - Lỗi Agent (Controllable)","owner":"Agent CSKH","total":1},{"l3":"2.1.1 KH bức xúc do QC bị từ chối đúng chính sách (TPCN, bản quyền, từ cấm...)","l2":"2.1 Chính sách Duyệt \u0026 Nội dung QC","isAg":"Không - Ngoài tầm kiểm soát (Uncontrollable)","owner":"Team Duyệt / Chính sách","total":1},{"l3":"3.2.1 Cổng thanh toán / Ngân hàng treo giao dịch nạp tiền chưa cộng số dư","l2":"3.2 Lỗi cổng thanh toán \u0026 Đồng bộ","isAg":"Không - Ngoài tầm kiểm soát (Uncontrollable)","owner":"Kế toán / Ngân hàng","total":1},{"l3":"4.1.1 Team Duyệt xử lý quá lâu (\u003e24-48h) sau khi CS chuyển đúng quy trình","l2":"4.1 Team Duyệt / Kiểm duyệt","isAg":"Không - Ngoài tầm kiểm soát (Uncontrollable)","owner":"Team Duyệt / Chính sách","total":1},{"l3":"5.2.1 KH bấm nhầm phím/sao (comment khen nhưng chọn 1★/2★)","l2":"5.2 Bấm nhầm / Trùng lặp đánh giá","isAg":"Không - Không hợp lệ/Bấm nhầm (Invalid)","owner":"Khách hàng","total":1}]};
+const DATA = {"generatedAt":"2026-12-09 10:39","currentWeek":51,"currentYear":2026,"agents":["Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"s7":{"A":{"title":"A. CHỈ SỐ KPI CHẤT LƯỢNG DAILY QA TỔNG QUAN","headers":["Chỉ số chất lượng","Diễn giải / Ghi chú vận hành","Thực tế","Target","Đánh giá Target"],"rows":[["Tổng số ticket Daily đã Audit","Định mức tuần = 30–35 vé/Agent × 6 CS (180–210 vé/tuần); 30% Hotline (thiếu bù ZBS); Agent thiếu vé audit 100%.",8,196,"CHƯA ĐỦ MẪU TUẦN"],["Số ticket Đạt chuẩn QA (XS + Đạt)","Ticket đạt điểm \u003e= 85.00% và không mắc lỗi Auto-Fail.",5,"-","-"],["• Xuất sắc (\u003e= 95.00%, No AF)","Khuyến khích lưu làm mẫu chuẩn đào tạo.",2,"-","-"],["• Đạt chuẩn (85.00% – 94.99%, No AF)","Đạt ngưỡng KPI chất lượng.",3,"-","-"],["• Không đạt (\u003c 85.00%, No AF)","Bắt buộc Coaching 1:1 trong 48h.",2,"-","CẦN COACHING 48H"],["• Không đạt (Auto-Fail)","Điểm vé về 0.00%; lập biên bản \u0026 theo dõi 10 vé.",1,"-","CẢNH BÁO AF!"],["% Tuân thủ quy trình QA (% Vé Đạt)","Số vé Đạt chuẩn (XS + Đạt) ÷ Tổng vé Daily đã Audit.",0.625,0.85,"CHƯA ĐẠT"],["Điểm QA Trung bình toàn đội (%)","Trung bình cộng điểm QA % (đã tính Auto-Fail = 0%).",0.740312,0.9,"CẦN CẢI THIỆN"],["% Hoàn thành Review QC (24h)","Tỷ lệ Agent phản hồi xác nhận lỗi trên tổng vé cần review.",0.666667,1,"NHẮC AGENT"],["% Hoàn thành Coaching (48h)","Tỷ lệ vé Không đạt / Auto-Fail đã hoàn tất Coaching 48h.",0.666667,1,"CÒN TỒN COACHING"]]},"B":{"title":"B. PHÂN TÍCH CHẤT LƯỢNG DAILY QA THEO KÊNH TIẾP NHẬN","headers":["Kênh tiếp nhận","Ghi chú áp dụng","Tổng Audit","Xuất sắc","Đạt","Không đạt","Auto-Fail","% Đạt QA","Điểm QA TB (%)","Tỷ trọng mẫu"],"rows":[["Hotline","Dùng chung 8 tiêu chí (Zero N/A)",4,1,1,1,1,0.5,0.590625,0.5],["Chat Zalo OA/FB","Dùng chung 8 tiêu chí (Zero N/A)",2,0,2,0,0,1,0.925,0.25],["Email/Portal","Dùng chung 8 tiêu chí (Zero N/A)",2,1,0,1,0,0.5,0.855,0.25],["TỔNG / TRUNG BÌNH","Toàn bộ kênh",8,2,3,2,1,0.625,0.740312,1]]},"C":{"title":"C. BẢNG XẾP HẠNG, TIẾN ĐỘ MẪU \u0026 TỔNG LỖI CỦA 6 NHÂN SỰ CS","headers":["Agent (6 CS)","Trạng thái","Định mức/Tuần","Đã Audit","% Đủ mẫu","Vé Đạt (XS+Đạt)","Không đạt","Auto-Fail","Điểm QA TB (%)","% Đạt QA","Tổng lượt Lỗi (Error Code)","Xếp loại \u0026 Hành động"],"rows":[["Hanhkdm","Chính thức",30,1,0.033333,1,0,0,1,1,0,"Xuất sắc (Chuẩn mẫu)"],["Duyentk","Chính thức",33,1,0.030303,1,0,0,0.91,1,2,"Đạt chuẩn"],["Tuyenvm","Theo dõi đặc biệt",35,2,0.057143,0,2,0,0.61875,0,4,"Cần Coaching 1:1"],["Mylch","Chính thức",30,1,0.033333,1,0,0,0.94,1,1,"Đạt chuẩn"],["Baodq3","Chính thức",33,1,0.030303,1,0,0,0.955,1,1,"Xuất sắc (Chuẩn mẫu)"],["Tultc5","Newbie (\u003c2 tháng)",35,2,0.057143,1,0,1,0.44,0.5,4,"Kèm cặp khẩn (Auto-Fail)"],["TỔNG / TRUNG BÌNH","6 Nhân sự",196,8,0.040816,5,2,1,0.740312,0.625,12,"Mục tiêu \u003e= 85% Đạt QA"]]},"D":{"title":"D. PARETO PHÂN BỐ MỨC CHẤM (YES / P1 / P2 / NO) THEO 8 TIÊU CHÍ","headers":["Mã TC","Tên tiêu chí đánh giá (Link Scorecard)","Trọng số","Yes (100%)","P1 (70%)","P2 (35%)","No (0%)","Tổng chấm","% Đạt trọn (Yes)","% Có lỗi (P1+P2+No)","Cảnh báo trọng tâm"],"rows":[["TC-01","Tiếp nhận đúng SLA, Chào chuẩn \u0026 Quản lý nhịp độ tương tác",0.15,6,1,1,0,8,0.75,0.25,"Theo dõi sát"],["TC-02","Thái độ phục vụ, Đồng cảm \u0026 Kiểm soát cảm xúc",0.1,8,0,0,0,8,1,0,"Ổn định"],["TC-03","Ngôn từ chuẩn mực, Trình bày rõ ràng \u0026 Không hỏi lặp",0.1,7,1,0,0,8,0.875,0.125,"Ổn định"],["TC-04","Tóm tắt kết quả, Kết thúc chuẩn \u0026 Mời khảo sát CSAT",0.05,7,1,0,0,8,0.875,0.125,"Ổn định"],["TC-05","Khai thác dữ kiện, Chẩn đoán đúng \u0026 Giải pháp/Workaround chuẩn KB",0.2,4,3,0,1,8,0.5,0.5,"CẦN ĐÀO TẠO LẠI"],["TC-06","Truyền đạt lưu ý, Không hứa sai \u0026 Xử lý dứt điểm (FCR) / Phối hợp team",0.2,3,2,1,2,8,0.375,0.625,"CẦN ĐÀO TẠO LẠI"],["TC-07","Điền đầy đủ thuộc tính Khách hàng, Mô tả \u0026 Link QC trên Freshdesk",0.1,6,2,0,0,8,0.75,0.25,"Theo dõi sát"],["TC-08","Phân loại đúng Vấn đề 3 cấp, Merge Primary \u0026 Trạng thái/Hướng theo dõi",0.1,7,0,0,1,8,0.875,0.125,"Ổn định"]]},"E":{"title":"E. XU HƯỚNG 5 TUẦN GẦN NHẤT QUANH TUẦN W (PHỤC VỤ BIỂU ĐỒ – BẢNG CHI TIẾT 55 TUẦN Ở MỤC I)","headers":["Tuần","Mô tả tuần","Tổng Audit","Vé Đạt (XS+Đạt)","Không đạt","Auto-Fail","% Đạt QA","Điểm QA TB (%)","Tổng lượt Lỗi (Error Code)","Ghi chú trọng tâm tuần"],"rows":[[50,"Tuần 50 (2026)",4,3,1,0,0.75,0.848125,5,null],[51,"Tuần 51 (2026)",3,1,1,1,0.333333,0.55,5,null],[52,"Tuần 52 (2026)",1,1,0,0,1,0.88,2,null],[1,"Tuần 1 (2027)",0,0,0,0,0,0,0,null],[2,"Tuần 2 (2027)",0,0,0,0,0,0,0,null]]},"F":{"title":"F. THỐNG KÊ TÌNH HÌNH LỖI THEO MÃ LỖI (ERROR CODE) – TUẦN \u0026 THÁNG","headers":["Mã lỗi (Error Code)","Nhóm / Tiêu chí","50","51","52","1","2","Tổng Tháng","% Tỷ trọng","Mức độ","Agent lỗi nhiều nhất","Hướng khắc phục"],"rows":[["ERR-01 | Trễ SLA tiếp nhận (Call \u003e5s / Chat \u003e=5p / Email quá SLA)","TC-01 SLA \u0026 Nhịp",0,0,0,0,0,0,0,"Trung bình","-","-"],["ERR-02 | Quên chào chuẩn / Thiếu xưng tên / Không xin SĐT TKQC","TC-01 SLA \u0026 Nhịp",0,0,0,0,0,0,0,"Nhẹ","-","-"],["ERR-03 | Vi phạm Hold \u003e2p / Dead air \u003e10s / Chat im lặng \u003e10p","TC-01 SLA \u0026 Nhịp",2,0,0,0,0,2,0.166667,"Trung bình","Tuyenvm (1)","Ưu tiên Coaching nhóm"],["ERR-04 | Thiếu đồng cảm / Thái độ khô, cộc lốc / Ngắt lời KH","TC-02 Thái độ",0,0,0,0,0,0,0,"Cao","-","-"],["ERR-05 | Dùng từ viết tắt (ko, dc, qc...), teencode hoặc sai chính tả","TC-03 Ngôn từ",1,0,0,0,0,1,0.083333,"Nhẹ","Duyentk (1)","Nhắc nhở 1:1"],["ERR-06 | Trình bày lan man / Không đọc lịch sử nên hỏi lặp thông tin","TC-03 Ngôn từ",0,0,0,0,0,0,0,"Trung bình","-","-"],["ERR-07 | Quên tóm tắt / Quên hỏi còn hỗ trợ / Quên mời CSAT hoặc cúp vội","TC-04 Kết thúc",0,0,0,0,0,0,0,"Nhẹ","-","-"],["ERR-08 | Khai thác thiếu dữ kiện đầu vào (ảnh lỗi, UNC, Link QC...)","TC-05 Nghiệp vụ",0,0,0,0,0,0,0,"Trung bình","-","-"],["ERR-09 | Chẩn đoán sai bản chất / Tư vấn sai KB (Duyệt, CPC/CPF, VAT, Admin)","TC-05 Nghiệp vụ",0,0,0,0,0,0,0,"Cao","-","-"],["ERR-10 | Bỏ sót Workaround chuẩn KB (Mini Page page.ads.zalo.me...)","TC-05 Nghiệp vụ",1,0,1,0,0,2,0.166667,"Cao","Tuyenvm (1)","Ưu tiên Coaching nhóm"],["ERR-11 | Thiếu cảnh báo/lưu ý quan trọng (sửa QC, đổi trang đích...)","TC-06 Lưu ý \u0026 FCR",1,1,0,0,0,2,0.166667,"Trung bình","Duyentk (1)","Ưu tiên Coaching nhóm"],["ERR-12 | Hứa sai cam kết (hứa giờ duyệt, hứa hoàn tiền sai Điều 5.4)","TC-06 Lưu ý \u0026 FCR",0,1,0,0,0,1,0.083333,"Cao","Tuyenvm (1)","Nhắc nhở 1:1"],["ERR-13 | Đẩy việc mất FCR / Private Note chuyển team sơ sài","TC-06 Lưu ý \u0026 FCR",0,0,1,0,0,1,0.083333,"Trung bình","Tultc5 (1)","Nhắc nhở 1:1"],["ERR-14 | Sai/thiếu SĐT TKQC (84+), Ngành hàng, Nguồn hoặc Tiêu đề","TC-07 Freshdesk",0,0,0,0,0,0,0,"Nhẹ","-","-"],["ERR-15 | Thiếu Mô tả 2 nội dung hoặc thiếu Link QC / Lý do từ chối","TC-07 Freshdesk",0,1,0,0,0,1,0.083333,"Trung bình","Tuyenvm (1)","Nhắc nhở 1:1"],["ERR-16 | Chọn sai Vấn đề 3 cấp / Lạm dụng \u0027Vấn đề khác\u0027/\u0027Không XĐ nhu cầu\u0027","TC-08 Freshdesk",0,1,0,0,0,1,0.083333,"Trung bình","Tultc5 (1)","Nhắc nhở 1:1"],["ERR-17 | Quên Merge vé trùng / Merge ngược Primary","TC-08 Freshdesk",0,0,0,0,0,0,0,"Trung bình","-","-"],["ERR-18 | Chọn sai Trạng thái ticket hoặc sai Hướng theo dõi","TC-08 Freshdesk",0,0,0,0,0,0,0,"Trung bình","-","-"],["ERR-AF1 | Thái độ xúc phạm / Mắng chửi / Cúp máy ngang (AF-01)","Auto-Fail",0,0,0,0,0,0,0,"Điểm liệt","-","-"],["ERR-AF2 | Lộ thông tin bảo mật TKQC / Private Note (AF-02)","Auto-Fail",0,0,0,0,0,0,0,"Điểm liệt","-","-"],["ERR-AF3 | Gian lận chỉ số / Đóng vé né DSAT / Gắn sai nhãn (AF-03)","Auto-Fail",0,1,0,0,0,1,0.083333,"Điểm liệt","Tultc5 (1)","Xử lý kỷ luật AF"],["ERR-AF4 | Hướng dẫn lách luật / Cam kết tài chính sai gây thiệt hại (AF-04)","Auto-Fail",0,0,0,0,0,0,0,"Điểm liệt","-","-"],["TỔNG CỘNG LƯỢT LỖI","22 Mã lỗi",5,5,2,0,0,12,1,"-","-","Tổng số lần phát sinh lỗi (gồm chính + phụ)"]]},"G":{"title":"G. TÌNH TRẠNG LỖI CỦA TỪNG AGENT THEO MÃ LỖI (MA TRẬN ERROR CODE × 6 NHÂN SỰ CS)","headers":["Mã lỗi (Error Code)","Nhóm / Tiêu chí","Tổng Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5","% Tỷ trọng","Tình trạng Agent","Ghi chú Coaching"],"rows":[["ERR-01 | Trễ SLA tiếp nhận (Call \u003e5s / Chat \u003e=5p / Email quá SLA)","TC-01 SLA \u0026 Nhịp",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-02 | Quên chào chuẩn / Thiếu xưng tên / Không xin SĐT TKQC","TC-01 SLA \u0026 Nhịp",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-03 | Vi phạm Hold \u003e2p / Dead air \u003e10s / Chat im lặng \u003e10p","TC-01 SLA \u0026 Nhịp",2,0,0,1,0,1,0,0.166667,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-04 | Thiếu đồng cảm / Thái độ khô, cộc lốc / Ngắt lời KH","TC-02 Thái độ",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-05 | Dùng từ viết tắt (ko, dc, qc...), teencode hoặc sai chính tả","TC-03 Ngôn từ",1,0,1,0,0,0,0,0.083333,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-06 | Trình bày lan man / Không đọc lịch sử nên hỏi lặp thông tin","TC-03 Ngôn từ",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-07 | Quên tóm tắt / Quên hỏi còn hỗ trợ / Quên mời CSAT hoặc cúp vội","TC-04 Kết thúc",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-08 | Khai thác thiếu dữ kiện đầu vào (ảnh lỗi, UNC, Link QC...)","TC-05 Nghiệp vụ",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-09 | Chẩn đoán sai bản chất / Tư vấn sai KB (Duyệt, CPC/CPF, VAT, Admin)","TC-05 Nghiệp vụ",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-10 | Bỏ sót Workaround chuẩn KB (Mini Page page.ads.zalo.me...)","TC-05 Nghiệp vụ",2,0,0,1,0,0,1,0.166667,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-11 | Thiếu cảnh báo/lưu ý quan trọng (sửa QC, đổi trang đích...)","TC-06 Lưu ý \u0026 FCR",2,0,1,0,1,0,0,0.166667,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-12 | Hứa sai cam kết (hứa giờ duyệt, hứa hoàn tiền sai Điều 5.4)","TC-06 Lưu ý \u0026 FCR",1,0,0,1,0,0,0,0.083333,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-13 | Đẩy việc mất FCR / Private Note chuyển team sơ sài","TC-06 Lưu ý \u0026 FCR",1,0,0,0,0,0,1,0.083333,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-14 | Sai/thiếu SĐT TKQC (84+), Ngành hàng, Nguồn hoặc Tiêu đề","TC-07 Freshdesk",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-15 | Thiếu Mô tả 2 nội dung hoặc thiếu Link QC / Lý do từ chối","TC-07 Freshdesk",1,0,0,1,0,0,0,0.083333,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-16 | Chọn sai Vấn đề 3 cấp / Lạm dụng \u0027Vấn đề khác\u0027/\u0027Không XĐ nhu cầu\u0027","TC-08 Freshdesk",1,0,0,0,0,0,1,0.083333,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-17 | Quên Merge vé trùng / Merge ngược Primary","TC-08 Freshdesk",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-18 | Chọn sai Trạng thái ticket hoặc sai Hướng theo dõi","TC-08 Freshdesk",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-AF1 | Thái độ xúc phạm / Mắng chửi / Cúp máy ngang (AF-01)","Auto-Fail",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-AF2 | Lộ thông tin bảo mật TKQC / Private Note (AF-02)","Auto-Fail",0,0,0,0,0,0,0,0,"Không có","-"],["ERR-AF3 | Gian lận chỉ số / Đóng vé né DSAT / Gắn sai nhãn (AF-03)","Auto-Fail",1,0,0,0,0,0,1,0.083333,"Rải rác","Xem log Sheet 2 để coaching"],["ERR-AF4 | Hướng dẫn lách luật / Cam kết tài chính sai gây thiệt hại (AF-04)","Auto-Fail",0,0,0,0,0,0,0,0,"Không có","-"],["TỔNG LỖI THEO AGENT","-",12,0,2,4,1,1,4,1,"-","Khớp cột K Bảng C"]]},"H":{"title":"H. THỐNG KÊ FAIL \u0026 LỖI CỤ THỂ THEO VẤN ĐỀ CẤP 3 (BIẾT FAIL QUY TRÌNH NÀO \u0026 FAIL CÁI GÌ)","headers":["Vấn đề Cấp 1","Quy trình / Vấn đề Cấp 3 (Cấp 2 › Cấp 3)","Tổng Audit","Vé Đạt","Vé Fail/AF","Điểm QA TB","% Fail","Lỗi SLA (TC-01)","Lỗi Giao tiếp (TC-02..04)","Lỗi Nghiệp vụ (TC-05..06)","Lỗi Freshdesk (TC-07..08)","Lỗi cụ thể hay gặp nhất (Top Error Code)"],"rows":[["Duyệt quảng cáo","Quảng cáo đúng nhưng bị từ chối sai › Kiểm tra quảng cáo",1,0,1,0.71,1,0,0,2,1,"ERR-12 (1) – ERR-12 | Hứa sai cam kết (hứa giờ duyệt, hứa hoàn tiền sai Điều 5.4)"],["Duyệt quảng cáo","Quảng cáo đúng nhưng bị từ chối sai › Xác minh dấu hiệu từ chối sai",1,0,1,0,1,0,0,1,1,"ERR-16 (1) – ERR-16 | Chọn sai Vấn đề 3 cấp / Lạm dụng \u0027Vấn đề khác\u0027/\u0027Không XĐ nhu cầu\u0027"],["Duyệt quảng cáo","Quảng cáo bị từ chối sai lý do › Đối chiếu lý do từ chối",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Quảng cáo bị dừng hoạt động › Kiểm tra nguyên nhân dừng",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Quảng cáo bị dừng hoạt động › Tư vấn khắc phục",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Thời gian duyệt quảng cáo › Báo bộ phận duyệt (quá hạn)",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Quảng cáo bị từ chối › Giải thích lỗi cho KH",1,1,0,1,0,0,0,0,0,"Không có lỗi"],["Duyệt quảng cáo","Quảng cáo form bị từ chối › Giải thích policy cho KH",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Quảng cáo OA bị từ chối › Giải thích lỗi cho KH",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Quảng cáo Video bị từ chối › Tư vấn chỉnh sửa nội dung",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Quảng cáo Display bị từ chối › Tư vấn chỉnh sửa nội dung",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Quảng bá bị từ chối (dừng hoạt động) › Giải thích policy cho KH",0,0,0,0,0,0,0,0,0,"-"],["Duyệt quảng cáo","Không có link quảng cáo › KH không cung cấp link",0,0,0,0,0,0,0,0,0,"-"],["Nạp tiền và Hoá Đơn","Rút/Chuyển tiền trong tài khoản › Điều 5.4 / Kiểm tra điều kiện hoàn tiền",0,0,0,0,0,0,0,0,0,"-"],["Nạp tiền và Hoá Đơn","Nạp trực tuyến chưa cập nhật › Xác minh \u0026 Thu thập thông tin giao dịch",0,0,0,0,0,0,0,0,0,"-"],["Nạp tiền và Hoá Đơn","Chuyển khoản chưa cập nhật › Xác minh \u0026 Thu thập thông tin giao dịch",1,1,0,0.955,0,1,0,0,0,"ERR-03 (1) – ERR-03 | Vi phạm Hold \u003e2p / Dead air \u003e10s / Chat im lặng \u003e10p"],["Nạp tiền và Hoá Đơn","Lỗi nạp tiền › Thu thập thông tin liên quan đến lỗi",0,0,0,0,0,0,0,0,0,"-"],["Nạp tiền và Hoá Đơn","Hóa đơn › Hướng dẫn điều chỉnh – xuất lại hóa đơn",1,1,0,0.91,0,0,1,1,0,"ERR-05 (1) – ERR-05 | Dùng từ viết tắt (ko, dc, qc...), teencode hoặc sai chính tả"],["Nạp tiền và Hoá Đơn","Hóa đơn › Tư vấn thời gian nhận hóa đơn",0,0,0,0,0,0,0,0,0,"-"],["Nạp tiền và Hoá Đơn","Hóa đơn › Xác định nhu cầu hỗ trợ",0,0,0,0,0,0,0,0,0,"-"],["Nạp tiền và Hoá Đơn","Phí duy trì tài khoản › Giải thích quy định phí duy trì",0,0,0,0,0,0,0,0,0,"-"],["Nạp tiền và Hoá Đơn","Hướng dẫn nạp tiền › Hướng dẫn thao tác nạp tiền",0,0,0,0,0,0,0,0,0,"-"],["Thông báo lỗi","Lỗi Mini Page / Kịch bản tin nhắn › Tư vấn KH chỉnh sửa",2,1,1,0.70375,0.5,1,1,4,1,"ERR-10 (2) – ERR-10 | Bỏ sót Workaround chuẩn KB (Mini Page page.ads.zalo.me...)"],["Thông báo lỗi","Lỗi Form Ads › Thu thập thông tin liên quan đến lỗi",0,0,0,0,0,0,0,0,0,"-"],["Thông báo lỗi","Lỗi cập nhật thông tin quảng cáo › Thu thập thông tin liên quan đến lỗi",0,0,0,0,0,0,0,0,0,"-"],["Thông báo lỗi","Lỗi báo cáo › Thu thập thông tin liên quan đến lỗi",0,0,0,0,0,0,0,0,0,"-"],["Thông báo lỗi","Lỗi tạo nhóm đối tượng quảng cáo › Thu thập thông tin liên quan đến lỗi",0,0,0,0,0,0,0,0,0,"-"],["Thông báo lỗi","Lỗi đặt giá thầu và thời gian › Thu thập thông tin liên quan đến lỗi",0,0,0,0,0,0,0,0,0,"-"],["Tài khoản quảng cáo","Tài khoản bị khóa / Vô hiệu hóa › Kiểm tra \u0026 Giải thích nguyên nhân",0,0,0,0,0,0,0,0,0,"-"],["Tài khoản quảng cáo","Phân quyền / Chuyển quyền Admin › Hướng dẫn phân quyền \u0026 xác minh chủ TK",0,0,0,0,0,0,0,0,0,"-"],["Tài khoản quảng cáo","Xác minh / Tạo mới tài khoản › Hướng dẫn thao tác trên hệ thống",0,0,0,0,0,0,0,0,0,"-"],["Tối ưu Quảng cáo","Quảng cáo không hiệu quả › Khai thác lý do KH đánh giá không hiệu quả",0,0,0,0,0,0,0,0,0,"-"],["Tối ưu Quảng cáo","Quảng cáo không phân phối › Đề xuất tăng giá thầu",1,1,0,0.94,0,0,0,1,0,"ERR-11 (1) – ERR-11 | Thiếu cảnh báo/lưu ý quan trọng (sửa QC, đổi trang đích...)"],["Tối ưu Quảng cáo","Hướng dẫn tối ưu quảng cáo › Kiểm tra tình trạng quảng cáo",0,0,0,0,0,0,0,0,0,"-"],["Tối ưu Quảng cáo","Quảng bá không phân phối › Đề xuất mở rộng target",0,0,0,0,0,0,0,0,0,"-"],["Triển khai quảng cáo","Hướng dẫn tạo quảng cáo › Hướng dẫn chi tiết các bước",0,0,0,0,0,0,0,0,0,"-"],["Triển khai quảng cáo","Thông số quản lý quảng cáo › Giải thích các thông số quản lý quảng cáo",0,0,0,0,0,0,0,0,0,"-"],["Triển khai quảng cáo","Các hình thức tính phí › Giới thiệu hình thức tính phí",0,0,0,0,0,0,0,0,0,"-"],["Tìm hiểu về Zalo Ads","Tư vấn về giấy phép › Tư vấn giấy phép cần chuẩn bị",0,0,0,0,0,0,0,0,0,"-"],["Tìm hiểu về Zalo Ads","Chính sách/Quy định về quảng cáo › Tư vấn chính sách – quy định QC",0,0,0,0,0,0,0,0,0,"-"],["Tìm hiểu về Zalo Ads","Hình thức quảng cáo › Tư vấn hình thức quảng cáo phù hợp",0,0,0,0,0,0,0,0,0,"-"],["Tìm hiểu về Zalo Ads","Tổng quan về quảng cáo › Tìm hiểu nhu cầu KH",0,0,0,0,0,0,0,0,0,"-"],["Sản phẩm khác","Zalo Official Account › Điều hướng bộ phận phụ trách",0,0,0,0,0,0,0,0,0,"-"],["Sản phẩm khác","Zalo Business Solutions (ZBS) › Điều hướng bộ phận phụ trách",0,0,0,0,0,0,0,0,0,"-"],["Không xác định nhu cầu","KH không cung cấp thông tin › (không có cấp 3)",0,0,0,0,0,0,0,0,0,"-"]]},"I1":{"id":"I1","kind":"pct","title":"I1. THEO DÕI QA SCORE (ĐIỂM QA TB %) TỪNG AGENT QUA 55 TUẦN (2026: 50–52 | 2027: 1–52)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,0.848125,1,0.91,0.5275,null,0.955,null],[2026,51,0.55,null,null,0.71,0.94,null,0],[2026,52,0.88,null,null,null,null,null,0.88],[2027,1,null,null,null,null,null,null,null],[2027,2,null,null,null,null,null,null,null],[2027,3,null,null,null,null,null,null,null],[2027,4,null,null,null,null,null,null,null],[2027,5,null,null,null,null,null,null,null],[2027,6,null,null,null,null,null,null,null],[2027,7,null,null,null,null,null,null,null],[2027,8,null,null,null,null,null,null,null],[2027,9,null,null,null,null,null,null,null],[2027,10,null,null,null,null,null,null,null],[2027,11,null,null,null,null,null,null,null],[2027,12,null,null,null,null,null,null,null],[2027,13,null,null,null,null,null,null,null],[2027,14,null,null,null,null,null,null,null],[2027,15,null,null,null,null,null,null,null],[2027,16,null,null,null,null,null,null,null],[2027,17,null,null,null,null,null,null,null],[2027,18,null,null,null,null,null,null,null],[2027,19,null,null,null,null,null,null,null],[2027,20,null,null,null,null,null,null,null],[2027,21,null,null,null,null,null,null,null],[2027,22,null,null,null,null,null,null,null],[2027,23,null,null,null,null,null,null,null],[2027,24,null,null,null,null,null,null,null],[2027,25,null,null,null,null,null,null,null],[2027,26,null,null,null,null,null,null,null],[2027,27,null,null,null,null,null,null,null],[2027,28,null,null,null,null,null,null,null],[2027,29,null,null,null,null,null,null,null],[2027,30,null,null,null,null,null,null,null],[2027,31,null,null,null,null,null,null,null],[2027,32,null,null,null,null,null,null,null],[2027,33,null,null,null,null,null,null,null],[2027,34,null,null,null,null,null,null,null],[2027,35,null,null,null,null,null,null,null],[2027,36,null,null,null,null,null,null,null],[2027,37,null,null,null,null,null,null,null],[2027,38,null,null,null,null,null,null,null],[2027,39,null,null,null,null,null,null,null],[2027,40,null,null,null,null,null,null,null],[2027,41,null,null,null,null,null,null,null],[2027,42,null,null,null,null,null,null,null],[2027,43,null,null,null,null,null,null,null],[2027,44,null,null,null,null,null,null,null],[2027,45,null,null,null,null,null,null,null],[2027,46,null,null,null,null,null,null,null],[2027,47,null,null,null,null,null,null,null],[2027,48,null,null,null,null,null,null,null],[2027,49,null,null,null,null,null,null,null],[2027,50,null,null,null,null,null,null,null],[2027,51,null,null,null,null,null,null,null],[2027,52,null,null,null,null,null,null,null]],"footer":["TỔNG / TB","55 Tuần",0.740312,1,0.91,0.61875,0.94,0.955,0.44]},"I2":{"id":"I2","kind":"pct","title":"I2. THEO DÕI % ĐẠT QA (\u003e=85%, NO AF) TỪNG AGENT QUA 55 TUẦN (2026: 50–52 | 2027: 1–52)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,0.75,1,1,0,null,1,null],[2026,51,0.333333,null,null,0,1,null,0],[2026,52,1,null,null,null,null,null,1],[2027,1,null,null,null,null,null,null,null],[2027,2,null,null,null,null,null,null,null],[2027,3,null,null,null,null,null,null,null],[2027,4,null,null,null,null,null,null,null],[2027,5,null,null,null,null,null,null,null],[2027,6,null,null,null,null,null,null,null],[2027,7,null,null,null,null,null,null,null],[2027,8,null,null,null,null,null,null,null],[2027,9,null,null,null,null,null,null,null],[2027,10,null,null,null,null,null,null,null],[2027,11,null,null,null,null,null,null,null],[2027,12,null,null,null,null,null,null,null],[2027,13,null,null,null,null,null,null,null],[2027,14,null,null,null,null,null,null,null],[2027,15,null,null,null,null,null,null,null],[2027,16,null,null,null,null,null,null,null],[2027,17,null,null,null,null,null,null,null],[2027,18,null,null,null,null,null,null,null],[2027,19,null,null,null,null,null,null,null],[2027,20,null,null,null,null,null,null,null],[2027,21,null,null,null,null,null,null,null],[2027,22,null,null,null,null,null,null,null],[2027,23,null,null,null,null,null,null,null],[2027,24,null,null,null,null,null,null,null],[2027,25,null,null,null,null,null,null,null],[2027,26,null,null,null,null,null,null,null],[2027,27,null,null,null,null,null,null,null],[2027,28,null,null,null,null,null,null,null],[2027,29,null,null,null,null,null,null,null],[2027,30,null,null,null,null,null,null,null],[2027,31,null,null,null,null,null,null,null],[2027,32,null,null,null,null,null,null,null],[2027,33,null,null,null,null,null,null,null],[2027,34,null,null,null,null,null,null,null],[2027,35,null,null,null,null,null,null,null],[2027,36,null,null,null,null,null,null,null],[2027,37,null,null,null,null,null,null,null],[2027,38,null,null,null,null,null,null,null],[2027,39,null,null,null,null,null,null,null],[2027,40,null,null,null,null,null,null,null],[2027,41,null,null,null,null,null,null,null],[2027,42,null,null,null,null,null,null,null],[2027,43,null,null,null,null,null,null,null],[2027,44,null,null,null,null,null,null,null],[2027,45,null,null,null,null,null,null,null],[2027,46,null,null,null,null,null,null,null],[2027,47,null,null,null,null,null,null,null],[2027,48,null,null,null,null,null,null,null],[2027,49,null,null,null,null,null,null,null],[2027,50,null,null,null,null,null,null,null],[2027,51,null,null,null,null,null,null,null],[2027,52,null,null,null,null,null,null,null]],"footer":["TỔNG / TB","55 Tuần",0.625,1,1,0,1,1,0.5]},"I3":{"id":"I3","kind":"int","title":"I3. THEO DÕI SỐ LƯỢNG VÉ DAILY QA ĐÃ AUDIT TỪNG AGENT QUA 55 TUẦN (TARGET: 30–35 VÉ/TUẦN)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,4,1,1,1,0,1,0],[2026,51,3,0,0,1,1,0,1],[2026,52,1,0,0,0,0,0,1],[2027,1,0,0,0,0,0,0,0],[2027,2,0,0,0,0,0,0,0],[2027,3,0,0,0,0,0,0,0],[2027,4,0,0,0,0,0,0,0],[2027,5,0,0,0,0,0,0,0],[2027,6,0,0,0,0,0,0,0],[2027,7,0,0,0,0,0,0,0],[2027,8,0,0,0,0,0,0,0],[2027,9,0,0,0,0,0,0,0],[2027,10,0,0,0,0,0,0,0],[2027,11,0,0,0,0,0,0,0],[2027,12,0,0,0,0,0,0,0],[2027,13,0,0,0,0,0,0,0],[2027,14,0,0,0,0,0,0,0],[2027,15,0,0,0,0,0,0,0],[2027,16,0,0,0,0,0,0,0],[2027,17,0,0,0,0,0,0,0],[2027,18,0,0,0,0,0,0,0],[2027,19,0,0,0,0,0,0,0],[2027,20,0,0,0,0,0,0,0],[2027,21,0,0,0,0,0,0,0],[2027,22,0,0,0,0,0,0,0],[2027,23,0,0,0,0,0,0,0],[2027,24,0,0,0,0,0,0,0],[2027,25,0,0,0,0,0,0,0],[2027,26,0,0,0,0,0,0,0],[2027,27,0,0,0,0,0,0,0],[2027,28,0,0,0,0,0,0,0],[2027,29,0,0,0,0,0,0,0],[2027,30,0,0,0,0,0,0,0],[2027,31,0,0,0,0,0,0,0],[2027,32,0,0,0,0,0,0,0],[2027,33,0,0,0,0,0,0,0],[2027,34,0,0,0,0,0,0,0],[2027,35,0,0,0,0,0,0,0],[2027,36,0,0,0,0,0,0,0],[2027,37,0,0,0,0,0,0,0],[2027,38,0,0,0,0,0,0,0],[2027,39,0,0,0,0,0,0,0],[2027,40,0,0,0,0,0,0,0],[2027,41,0,0,0,0,0,0,0],[2027,42,0,0,0,0,0,0,0],[2027,43,0,0,0,0,0,0,0],[2027,44,0,0,0,0,0,0,0],[2027,45,0,0,0,0,0,0,0],[2027,46,0,0,0,0,0,0,0],[2027,47,0,0,0,0,0,0,0],[2027,48,0,0,0,0,0,0,0],[2027,49,0,0,0,0,0,0,0],[2027,50,0,0,0,0,0,0,0],[2027,51,0,0,0,0,0,0,0],[2027,52,0,0,0,0,0,0,0]],"footer":["TỔNG / TB","55 Tuần",8,1,1,2,1,1,2]},"I4":{"id":"I4","kind":"int","title":"I4. THEO DÕI TỔNG LƯỢT LỖI (ERROR CODE CHÍNH + PHỤ) TỪNG AGENT QUA 55 TUẦN","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,5,0,2,2,0,1,0],[2026,51,5,0,0,2,1,0,2],[2026,52,2,0,0,0,0,0,2],[2027,1,0,0,0,0,0,0,0],[2027,2,0,0,0,0,0,0,0],[2027,3,0,0,0,0,0,0,0],[2027,4,0,0,0,0,0,0,0],[2027,5,0,0,0,0,0,0,0],[2027,6,0,0,0,0,0,0,0],[2027,7,0,0,0,0,0,0,0],[2027,8,0,0,0,0,0,0,0],[2027,9,0,0,0,0,0,0,0],[2027,10,0,0,0,0,0,0,0],[2027,11,0,0,0,0,0,0,0],[2027,12,0,0,0,0,0,0,0],[2027,13,0,0,0,0,0,0,0],[2027,14,0,0,0,0,0,0,0],[2027,15,0,0,0,0,0,0,0],[2027,16,0,0,0,0,0,0,0],[2027,17,0,0,0,0,0,0,0],[2027,18,0,0,0,0,0,0,0],[2027,19,0,0,0,0,0,0,0],[2027,20,0,0,0,0,0,0,0],[2027,21,0,0,0,0,0,0,0],[2027,22,0,0,0,0,0,0,0],[2027,23,0,0,0,0,0,0,0],[2027,24,0,0,0,0,0,0,0],[2027,25,0,0,0,0,0,0,0],[2027,26,0,0,0,0,0,0,0],[2027,27,0,0,0,0,0,0,0],[2027,28,0,0,0,0,0,0,0],[2027,29,0,0,0,0,0,0,0],[2027,30,0,0,0,0,0,0,0],[2027,31,0,0,0,0,0,0,0],[2027,32,0,0,0,0,0,0,0],[2027,33,0,0,0,0,0,0,0],[2027,34,0,0,0,0,0,0,0],[2027,35,0,0,0,0,0,0,0],[2027,36,0,0,0,0,0,0,0],[2027,37,0,0,0,0,0,0,0],[2027,38,0,0,0,0,0,0,0],[2027,39,0,0,0,0,0,0,0],[2027,40,0,0,0,0,0,0,0],[2027,41,0,0,0,0,0,0,0],[2027,42,0,0,0,0,0,0,0],[2027,43,0,0,0,0,0,0,0],[2027,44,0,0,0,0,0,0,0],[2027,45,0,0,0,0,0,0,0],[2027,46,0,0,0,0,0,0,0],[2027,47,0,0,0,0,0,0,0],[2027,48,0,0,0,0,0,0,0],[2027,49,0,0,0,0,0,0,0],[2027,50,0,0,0,0,0,0,0],[2027,51,0,0,0,0,0,0,0],[2027,52,0,0,0,0,0,0,0]],"footer":["TỔNG / TB","55 Tuần",12,0,2,4,1,1,4]},"I5":{"id":"I5","kind":"pct","title":"I5. THEO DÕI % CSAT TỪNG AGENT QUA 55 TUẦN (ĐỒNG BỘ TỰ ĐỘNG TỪ SHEET 8 – MỤC H3)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,0,0,null,0,null,0,null],[2026,51,0,null,0,null,0,null,0],[2026,52,null,null,null,null,null,null,null],[2027,1,null,null,null,null,null,null,null],[2027,2,null,null,null,null,null,null,null],[2027,3,null,null,null,null,null,null,null],[2027,4,null,null,null,null,null,null,null],[2027,5,null,null,null,null,null,null,null],[2027,6,null,null,null,null,null,null,null],[2027,7,null,null,null,null,null,null,null],[2027,8,null,null,null,null,null,null,null],[2027,9,null,null,null,null,null,null,null],[2027,10,null,null,null,null,null,null,null],[2027,11,null,null,null,null,null,null,null],[2027,12,null,null,null,null,null,null,null],[2027,13,null,null,null,null,null,null,null],[2027,14,null,null,null,null,null,null,null],[2027,15,null,null,null,null,null,null,null],[2027,16,null,null,null,null,null,null,null],[2027,17,null,null,null,null,null,null,null],[2027,18,null,null,null,null,null,null,null],[2027,19,null,null,null,null,null,null,null],[2027,20,null,null,null,null,null,null,null],[2027,21,null,null,null,null,null,null,null],[2027,22,null,null,null,null,null,null,null],[2027,23,null,null,null,null,null,null,null],[2027,24,null,null,null,null,null,null,null],[2027,25,null,null,null,null,null,null,null],[2027,26,null,null,null,null,null,null,null],[2027,27,null,null,null,null,null,null,null],[2027,28,null,null,null,null,null,null,null],[2027,29,null,null,null,null,null,null,null],[2027,30,null,null,null,null,null,null,null],[2027,31,null,null,null,null,null,null,null],[2027,32,null,null,null,null,null,null,null],[2027,33,null,null,null,null,null,null,null],[2027,34,null,null,null,null,null,null,null],[2027,35,null,null,null,null,null,null,null],[2027,36,null,null,null,null,null,null,null],[2027,37,null,null,null,null,null,null,null],[2027,38,null,null,null,null,null,null,null],[2027,39,null,null,null,null,null,null,null],[2027,40,null,null,null,null,null,null,null],[2027,41,null,null,null,null,null,null,null],[2027,42,null,null,null,null,null,null,null],[2027,43,null,null,null,null,null,null,null],[2027,44,null,null,null,null,null,null,null],[2027,45,null,null,null,null,null,null,null],[2027,46,null,null,null,null,null,null,null],[2027,47,null,null,null,null,null,null,null],[2027,48,null,null,null,null,null,null,null],[2027,49,null,null,null,null,null,null,null],[2027,50,null,null,null,null,null,null,null],[2027,51,null,null,null,null,null,null,null],[2027,52,null,null,null,null,null,null,null]],"footer":["TỔNG / TB","55 Tuần",0,0,0,0,0,0,0]},"I6":{"id":"I6","kind":"pct","title":"I6. THEO DÕI % DSAT TỪNG AGENT QUA 55 TUẦN (ĐỒNG BỘ TỰ ĐỘNG TỪ SHEET 8 – MỤC H5)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,1,1,null,1,null,1,null],[2026,51,1,null,1,null,1,null,1],[2026,52,null,null,null,null,null,null,null],[2027,1,null,null,null,null,null,null,null],[2027,2,null,null,null,null,null,null,null],[2027,3,null,null,null,null,null,null,null],[2027,4,null,null,null,null,null,null,null],[2027,5,null,null,null,null,null,null,null],[2027,6,null,null,null,null,null,null,null],[2027,7,null,null,null,null,null,null,null],[2027,8,null,null,null,null,null,null,null],[2027,9,null,null,null,null,null,null,null],[2027,10,null,null,null,null,null,null,null],[2027,11,null,null,null,null,null,null,null],[2027,12,null,null,null,null,null,null,null],[2027,13,null,null,null,null,null,null,null],[2027,14,null,null,null,null,null,null,null],[2027,15,null,null,null,null,null,null,null],[2027,16,null,null,null,null,null,null,null],[2027,17,null,null,null,null,null,null,null],[2027,18,null,null,null,null,null,null,null],[2027,19,null,null,null,null,null,null,null],[2027,20,null,null,null,null,null,null,null],[2027,21,null,null,null,null,null,null,null],[2027,22,null,null,null,null,null,null,null],[2027,23,null,null,null,null,null,null,null],[2027,24,null,null,null,null,null,null,null],[2027,25,null,null,null,null,null,null,null],[2027,26,null,null,null,null,null,null,null],[2027,27,null,null,null,null,null,null,null],[2027,28,null,null,null,null,null,null,null],[2027,29,null,null,null,null,null,null,null],[2027,30,null,null,null,null,null,null,null],[2027,31,null,null,null,null,null,null,null],[2027,32,null,null,null,null,null,null,null],[2027,33,null,null,null,null,null,null,null],[2027,34,null,null,null,null,null,null,null],[2027,35,null,null,null,null,null,null,null],[2027,36,null,null,null,null,null,null,null],[2027,37,null,null,null,null,null,null,null],[2027,38,null,null,null,null,null,null,null],[2027,39,null,null,null,null,null,null,null],[2027,40,null,null,null,null,null,null,null],[2027,41,null,null,null,null,null,null,null],[2027,42,null,null,null,null,null,null,null],[2027,43,null,null,null,null,null,null,null],[2027,44,null,null,null,null,null,null,null],[2027,45,null,null,null,null,null,null,null],[2027,46,null,null,null,null,null,null,null],[2027,47,null,null,null,null,null,null,null],[2027,48,null,null,null,null,null,null,null],[2027,49,null,null,null,null,null,null,null],[2027,50,null,null,null,null,null,null,null],[2027,51,null,null,null,null,null,null,null],[2027,52,null,null,null,null,null,null,null]],"footer":["TỔNG / TB","55 Tuần",1,1,1,1,1,1,1]},"I7":{"id":"I7","kind":"int","title":"I7. THEO DÕI DSAT LỖI AGENT (CONTROLLABLE) TỪNG AGENT QUA 55 TUẦN (ĐỒNG BỘ TỰ ĐỘNG TỪ SHEET 8 – MỤC H6)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,2,0,0,1,0,1,0],[2026,51,0,0,0,0,0,0,0],[2026,52,0,0,0,0,0,0,0],[2027,1,0,0,0,0,0,0,0],[2027,2,0,0,0,0,0,0,0],[2027,3,0,0,0,0,0,0,0],[2027,4,0,0,0,0,0,0,0],[2027,5,0,0,0,0,0,0,0],[2027,6,0,0,0,0,0,0,0],[2027,7,0,0,0,0,0,0,0],[2027,8,0,0,0,0,0,0,0],[2027,9,0,0,0,0,0,0,0],[2027,10,0,0,0,0,0,0,0],[2027,11,0,0,0,0,0,0,0],[2027,12,0,0,0,0,0,0,0],[2027,13,0,0,0,0,0,0,0],[2027,14,0,0,0,0,0,0,0],[2027,15,0,0,0,0,0,0,0],[2027,16,0,0,0,0,0,0,0],[2027,17,0,0,0,0,0,0,0],[2027,18,0,0,0,0,0,0,0],[2027,19,0,0,0,0,0,0,0],[2027,20,0,0,0,0,0,0,0],[2027,21,0,0,0,0,0,0,0],[2027,22,0,0,0,0,0,0,0],[2027,23,0,0,0,0,0,0,0],[2027,24,0,0,0,0,0,0,0],[2027,25,0,0,0,0,0,0,0],[2027,26,0,0,0,0,0,0,0],[2027,27,0,0,0,0,0,0,0],[2027,28,0,0,0,0,0,0,0],[2027,29,0,0,0,0,0,0,0],[2027,30,0,0,0,0,0,0,0],[2027,31,0,0,0,0,0,0,0],[2027,32,0,0,0,0,0,0,0],[2027,33,0,0,0,0,0,0,0],[2027,34,0,0,0,0,0,0,0],[2027,35,0,0,0,0,0,0,0],[2027,36,0,0,0,0,0,0,0],[2027,37,0,0,0,0,0,0,0],[2027,38,0,0,0,0,0,0,0],[2027,39,0,0,0,0,0,0,0],[2027,40,0,0,0,0,0,0,0],[2027,41,0,0,0,0,0,0,0],[2027,42,0,0,0,0,0,0,0],[2027,43,0,0,0,0,0,0,0],[2027,44,0,0,0,0,0,0,0],[2027,45,0,0,0,0,0,0,0],[2027,46,0,0,0,0,0,0,0],[2027,47,0,0,0,0,0,0,0],[2027,48,0,0,0,0,0,0,0],[2027,49,0,0,0,0,0,0,0],[2027,50,0,0,0,0,0,0,0],[2027,51,0,0,0,0,0,0,0],[2027,52,0,0,0,0,0,0,0]],"footer":["TỔNG / TB","55 Tuần",2,0,0,1,0,1,0]},"I8":{"id":"I8","kind":"team_s7","title":"I8. TỔNG HỢP CHỈ SỐ TOÀN TEAM XUYÊN SUỐT 55 TUẦN (50/2026 – 52/2027)","headers":["Năm","Tuần","Tổng Audit QA","Vé Đạt (XS+Đạt)","Không đạt","Auto-Fail","QA Score (TB %)","% Đạt QA","Tổng Error Code","% CSAT","% DSAT"],"rows":[[2026,50,4,3,1,0,0.848125,0.75,5,0,1],[2026,51,3,1,1,1,0.55,0.333333,5,0,1],[2026,52,1,1,0,0,0.88,1,2,null,null],[2027,1,0,0,0,0,0,0,0,null,null],[2027,2,0,0,0,0,0,0,0,null,null],[2027,3,0,0,0,0,0,0,0,null,null],[2027,4,0,0,0,0,0,0,0,null,null],[2027,5,0,0,0,0,0,0,0,null,null],[2027,6,0,0,0,0,0,0,0,null,null],[2027,7,0,0,0,0,0,0,0,null,null],[2027,8,0,0,0,0,0,0,0,null,null],[2027,9,0,0,0,0,0,0,0,null,null],[2027,10,0,0,0,0,0,0,0,null,null],[2027,11,0,0,0,0,0,0,0,null,null],[2027,12,0,0,0,0,0,0,0,null,null],[2027,13,0,0,0,0,0,0,0,null,null],[2027,14,0,0,0,0,0,0,0,null,null],[2027,15,0,0,0,0,0,0,0,null,null],[2027,16,0,0,0,0,0,0,0,null,null],[2027,17,0,0,0,0,0,0,0,null,null],[2027,18,0,0,0,0,0,0,0,null,null],[2027,19,0,0,0,0,0,0,0,null,null],[2027,20,0,0,0,0,0,0,0,null,null],[2027,21,0,0,0,0,0,0,0,null,null],[2027,22,0,0,0,0,0,0,0,null,null],[2027,23,0,0,0,0,0,0,0,null,null],[2027,24,0,0,0,0,0,0,0,null,null],[2027,25,0,0,0,0,0,0,0,null,null],[2027,26,0,0,0,0,0,0,0,null,null],[2027,27,0,0,0,0,0,0,0,null,null],[2027,28,0,0,0,0,0,0,0,null,null],[2027,29,0,0,0,0,0,0,0,null,null],[2027,30,0,0,0,0,0,0,0,null,null],[2027,31,0,0,0,0,0,0,0,null,null],[2027,32,0,0,0,0,0,0,0,null,null],[2027,33,0,0,0,0,0,0,0,null,null],[2027,34,0,0,0,0,0,0,0,null,null],[2027,35,0,0,0,0,0,0,0,null,null],[2027,36,0,0,0,0,0,0,0,null,null],[2027,37,0,0,0,0,0,0,0,null,null],[2027,38,0,0,0,0,0,0,0,null,null],[2027,39,0,0,0,0,0,0,0,null,null],[2027,40,0,0,0,0,0,0,0,null,null],[2027,41,0,0,0,0,0,0,0,null,null],[2027,42,0,0,0,0,0,0,0,null,null],[2027,43,0,0,0,0,0,0,0,null,null],[2027,44,0,0,0,0,0,0,0,null,null],[2027,45,0,0,0,0,0,0,0,null,null],[2027,46,0,0,0,0,0,0,0,null,null],[2027,47,0,0,0,0,0,0,0,null,null],[2027,48,0,0,0,0,0,0,0,null,null],[2027,49,0,0,0,0,0,0,0,null,null],[2027,50,0,0,0,0,0,0,0,null,null],[2027,51,0,0,0,0,0,0,0,null,null],[2027,52,0,0,0,0,0,0,0,null,null]],"footer":["TỔNG / TB","55 Tuần",8,5,2,1,0.740312,0.625,12,0,1]}},"s8":{"A":{"title":"A. TỔNG QUAN DSAT \u0026 SLA AUDIT 100% (\u003c= 48H)","headers":["Chỉ số DSAT","Số lượng","Tỷ trọng (%)","Đánh giá / SLA","Ý nghĩa vận hành"],"rows":[["Tổng số lượt DSAT phát sinh (1★ + 2★)",6,1,"100% BẮT BUỘC AUDIT","Tổng vé 1★ và 2★ từ CloudPBX \u0026 ZBS trong kỳ."],["• Đánh giá 1 sao (1★)",4,0.666667,"Ưu tiên Recovery 24h","Mức không hài lòng nghiêm trọng."],["• Đánh giá 2 sao (2★)",2,0.333333,"-","Mức chưa hài lòng trung bình."],["Số ca Audit Đúng hạn SLA (\u003c= 2 ngày)",5,0.833333,"CẦN ĐẨY NHANH","Hoàn tất phân tích DSAT trong 48h."],["1. Có – Lỗi Agent (Controllable)",2,0.333333,"Tính KPI lỗi Agent","Xuất phát từ sai sót SOP, KB, thái độ hoặc thao tác CS."],["2. Không – Ngoài tầm kiểm soát (Uncontrollable)",3,0.5,"Miễn trừ lỗi Agent","Do Chính sách, Team Duyệt/KT/Kế toán, Hệ thống hoặc kỳ vọng KH."],["3. Không – Không hợp lệ / Bấm nhầm (Invalid)",1,0.166667,"Loại trừ KPI","KH khen nhưng bấm nhầm sao, trùng vé hoặc lỗi bắn ZBS."],["% Hoàn tất Action (Coaching / Recovery)",3,0.75,"CÒN ACTION TỒN","Tỷ lệ hoàn thành Coaching \u0026 Service Recovery."]]},"B":{"title":"B. PHÂN ĐỊNH LỖI BỊ DSAT THUỘC VỀ AI (OWNER CHỊU TRÁCH NHIỆM)","headers":["Chủ thể chịu trách nhiệm (Owner)","Tổng DSAT","Tỷ trọng (%)","Trong đó 1★","Trong đó 2★","Hướng xử lý / Đầu mối phối hợp"],"rows":[["Agent CSKH",2,0.333333,2,0,"Team Lead \u0026 TQA coaching 1:1 trong 48h, theo dõi 5 vé kế tiếp."],["Team Duyệt / Chính sách",2,0.333333,0,2,"Tổng hợp phản hồi chính sách \u0026 SLA queue Duyệt gửi Team Duyệt/Policy."],["Hệ thống / Tech \u0026 Product",0,0,0,0,"Báo bug nền tảng / cổng khảo sát qua kênh Tech \u0026 Product."],["Kế toán / Ngân hàng",1,0.166667,1,0,"Thúc tiến độ đối soát UNC, hoàn tiền \u0026 xuất VAT."],["Direct / NA / Agency",0,0,0,0,"Bàn giao \u0026 đốc thúc phản hồi từ nhân sự phụ trách tài khoản."],["Khách hàng",1,0.166667,1,0,"Miễn trừ KPI cá nhân Agent; lưu bằng chứng comment/ghi âm."],["TỔNG CỘNG",6,1,4,2,"100% DSAT được quy rõ trách nhiệm"]]},"C":{"title":"C. BẢNG THỐNG KÊ DSAT THEO 6 NHÂN SỰ CS (TÁCH LỖI AGENT THẬT VS MIỄN TRỪ)","headers":["Agent (6 CS)","Tổng DSAT","1★","2★","Lỗi Agent thật (Có)","Ngoài kiểm soát","Bấm nhầm (Invalid)","% Lỗi Agent thật"],"rows":[["Hanhkdm",1,0,1,0,1,0,0],["Duyentk",1,0,1,0,1,0,0],["Tuyenvm",1,1,0,1,0,0,1],["Mylch",1,1,0,0,0,1,0],["Baodq3",1,1,0,1,0,0,1],["Tultc5",1,1,0,0,1,0,0],["TỔNG / TRUNG BÌNH",6,4,2,2,3,1,0.333333]]},"D":{"title":"D. PHÂN TÍCH DSAT THEO KÊNH TIẾP NHẬN","headers":["Kênh tiếp nhận","Tổng DSAT","1★","2★","Lỗi Agent (Có)","Ngoài kiểm soát","Bấm nhầm (Invalid)","% Lỗi Agent"],"rows":[["Hotline",2,2,0,1,0,1,0.5],["Chat Zalo OA/FB",2,0,2,0,2,0,0],["Email/Portal",2,2,0,1,1,0,0.5],["TỔNG CỘNG",6,4,2,2,3,1,0.333333]]},"E1":{"title":"E1. TỔNG HỢP LÝ DO DSAT THEO LEVEL 1 (NGUỒN GỐC CHÍNH)","headers":["Lý do DSAT – Level 1","Số lượng","Tỷ trọng (%)","1★","2★","Ghi chú hành động"],"rows":[["1. Lỗi Agent (Controllable)",2,0.333333,2,0,"Tính vào KPI lỗi cá nhân Agent"],["2. Quy trình \u0026 Chính sách (Uncontrollable)",1,0.166667,0,1,"Tổng hợp cải tiến liên phòng ban"],["3. Hệ thống \u0026 Sản phẩm (Uncontrollable)",1,0.166667,1,0,"Tổng hợp cải tiến liên phòng ban"],["4. Phối hợp Team liên quan (Uncontrollable)",1,0.166667,0,1,"Tổng hợp cải tiến liên phòng ban"],["5. Khách hàng \u0026 Khảo sát (Uncontrollable/Invalid)",1,0.166667,1,0,"Loại trừ / Miễn trừ lỗi Agent"],["TỔNG CỘNG",6,1,4,2,null]]},"E2":{"title":"E2. TỔNG HỢP LÝ DO DSAT THEO LEVEL 2 (NHÓM NGUYÊN NHÂN)","headers":["Lý do DSAT – Level 2","Thuộc Level 1","Số lượng","Tỷ trọng (%)","1★","Cảnh báo ưu tiên"],"rows":[["1.1 Sai kiến thức / Tư vấn sai SOP","1. Lỗi Agent (Controllable)",1,0.166667,1,"Theo dõi"],["1.2 Giao tiếp \u0026 Thái độ","1. Lỗi Agent (Controllable)",0,0,0,"-"],["1.3 Vi phạm SLA \u0026 Quản lý phiên","1. Lỗi Agent (Controllable)",0,0,0,"-"],["1.4 Hứa sai cam kết / Thiếu lưu ý","1. Lỗi Agent (Controllable)",1,0.166667,1,"Theo dõi"],["1.5 Thao tác Freshdesk \u0026 Đóng vé","1. Lỗi Agent (Controllable)",0,0,0,"-"],["2.1 Chính sách Duyệt \u0026 Nội dung QC","2. Quy trình \u0026 Chính sách (Uncontrollable)",1,0.166667,0,"Theo dõi"],["2.2 Chính sách Tài chính (Nạp/Rút/VAT)","2. Quy trình \u0026 Chính sách (Uncontrollable)",0,0,0,"-"],["2.3 Quy định Tài khoản \u0026 Bảo mật","2. Quy trình \u0026 Chính sách (Uncontrollable)",0,0,0,"-"],["3.1 Lỗi nền tảng Ads \u0026 Mini Page","3. Hệ thống \u0026 Sản phẩm (Uncontrollable)",0,0,0,"-"],["3.2 Lỗi cổng thanh toán \u0026 Đồng bộ","3. Hệ thống \u0026 Sản phẩm (Uncontrollable)",1,0.166667,1,"Theo dõi"],["3.3 Lỗi hệ thống khảo sát (ZBS/PBX)","3. Hệ thống \u0026 Sản phẩm (Uncontrollable)",0,0,0,"-"],["4.1 Team Duyệt / Kiểm duyệt","4. Phối hợp Team liên quan (Uncontrollable)",1,0.166667,0,"Theo dõi"],["4.2 Team Kỹ thuật (Tech/Product)","4. Phối hợp Team liên quan (Uncontrollable)",0,0,0,"-"],["4.3 Team Kế toán / Đối soát","4. Phối hợp Team liên quan (Uncontrollable)",0,0,0,"-"],["4.4 Team Direct / NA / Agency","4. Phối hợp Team liên quan (Uncontrollable)",0,0,0,"-"],["5.1 Kỳ vọng ngoài phạm vi hỗ trợ","5. Khách hàng \u0026 Khảo sát (Uncontrollable/Invalid)",0,0,0,"-"],["5.2 Bấm nhầm / Trùng lặp đánh giá","5. Khách hàng \u0026 Khảo sát (Uncontrollable/Invalid)",1,0.166667,1,"Theo dõi"]]},"E3":{"title":"E3. CHI TIẾT TOÀN BỘ 40 LÝ DO DSAT LEVEL 3 (DETAIL NHẤT – TỰ ĐỘNG TỪ SHEET 6B)","headers":["Lý do DSAT – Level 3 (Chi tiết nhất)","Level 2","Có thuộc lỗi Agent?","Owner","Số lượng","Tỷ trọng (%)","1★","2★"],"rows":[["1.1.1 Tư vấn sai chính sách Duyệt QC / từ chối sai vs sai lý do","1.1 Sai kiến thức / Tư vấn sai SOP","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.1.2 Bỏ sót workaround KB (Mini Page page.ads.zalo.me, ẩn danh...)","1.1 Sai kiến thức / Tư vấn sai SOP","Có - Lỗi Agent (Controllable)","Agent CSKH",1,0.166667,1,0],["1.1.3 Tư vấn sai quy định Nạp/Rút tiền (Điều 5.4), Phí duy trì hoặc VAT","1.1 Sai kiến thức / Tư vấn sai SOP","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.1.4 Giải thích sai cơ chế đấu thầu/chỉ số (CPC/CPM/CPF) hoặc quyền Admin","1.1 Sai kiến thức / Tư vấn sai SOP","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.2.1 Thái độ thiếu đồng cảm, cắt lời, tranh cãi hoặc đổ lỗi cho KH/team khác","1.2 Giao tiếp \u0026 Thái độ","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.2.2 Ngôn từ cộc lốc, thiếu chủ vị, viết tắt/teencode hoặc sai chính tả","1.2 Giao tiếp \u0026 Thái độ","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.2.3 Giải thích lan man, không tóm tắt bước tiếp theo khiến KH không hiểu","1.2 Giao tiếp \u0026 Thái độ","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.2.4 Thái độ nghiêm trọng: Mắng chửi, xúc phạm hoặc cúp máy ngang (AF-01)","1.2 Giao tiếp \u0026 Thái độ","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.3.1 Trễ SLA tiếp nhận (Call \u003e5s, Chat \u003e=5p, Email quá SLA)","1.3 Vi phạm SLA \u0026 Quản lý phiên","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.3.2 Hold máy \u003e2p không cập nhật / Dead air \u003e10s / Chat im lặng \u003e10p","1.3 Vi phạm SLA \u0026 Quản lý phiên","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.3.3 Hẹn gọi lại / gửi email cập nhật nhưng quên hoặc trễ hẹn","1.3 Vi phạm SLA \u0026 Quản lý phiên","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.4.1 Hứa mốc giờ duyệt QC hoặc cam kết chắc chắn được duyệt/hoàn tiền","1.4 Hứa sai cam kết / Thiếu lưu ý","Có - Lỗi Agent (Controllable)","Agent CSKH",1,0.166667,1,0],["1.4.2 Quên cảnh báo lưu ý quan trọng (sửa QC duyệt lại, đổi trang đích...)","1.4 Hứa sai cam kết / Thiếu lưu ý","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.5.1 Đóng vé quá sớm khi KH chưa xong làm bắn ZNS sớm","1.5 Thao tác Freshdesk \u0026 Đóng vé","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.5.2 Quên Merge vé trùng / Merge ngược Primary khiến gửi nhiều ZNS","1.5 Thao tác Freshdesk \u0026 Đóng vé","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.5.3 Điền sai trường Freshdesk / Chuyển team thiếu Private Note hoặc Link QC","1.5 Thao tác Freshdesk \u0026 Đóng vé","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["1.5.4 Lộ thông tin bảo mật TKQC, hóa đơn, Private Note hoặc gửi nhầm Email (AF-02)","1.5 Thao tác Freshdesk \u0026 Đóng vé","Có - Lỗi Agent (Controllable)","Agent CSKH",0,0,0,0],["2.1.1 KH bức xúc do QC bị từ chối đúng chính sách (TPCN, bản quyền, từ cấm...)","2.1 Chính sách Duyệt \u0026 Nội dung QC","Không - Ngoài tầm kiểm soát (Uncontrollable)","Team Duyệt / Chính sách",1,0.166667,0,1],["2.1.2 Quy định giấy phép ngành hàng có điều kiện phức tạp, KH không đủ hồ sơ","2.1 Chính sách Duyệt \u0026 Nội dung QC","Không - Ngoài tầm kiểm soát (Uncontrollable)","Team Duyệt / Chính sách",0,0,0,0],["2.1.3 Hướng dẫn chính sách công khai trên web chưa rõ khiến KH hiểu nhầm","2.1 Chính sách Duyệt \u0026 Nội dung QC","Không - Ngoài tầm kiểm soát (Uncontrollable)","Team Duyệt / Chính sách",0,0,0,0],["2.2.1 KH không đồng ý Điều 5.4 (không đủ điều kiện rút/hoàn số dư)","2.2 Chính sách Tài chính (Nạp/Rút/VAT)","Không - Ngoài tầm kiểm soát (Uncontrollable)","Team Duyệt / Chính sách",0,0,0,0],["2.2.2 KH bức xúc quy định xuất/điều chỉnh hóa đơn VAT \u0026 thời hạn kỳ thuế","2.2 Chính sách Tài chính (Nạp/Rút/VAT)","Không - Ngoài tầm kiểm soát (Uncontrollable)","Kế toán / Ngân hàng",0,0,0,0],["2.2.3 KH phản đối quy định thu Phí duy trì tài khoản","2.2 Chính sách Tài chính (Nạp/Rút/VAT)","Không - Ngoài tầm kiểm soát (Uncontrollable)","Team Duyệt / Chính sách",0,0,0,0],["2.3.1 TKQC bị khóa / tạm ngưng do vi phạm chính sách hệ thống","2.3 Quy định Tài khoản \u0026 Bảo mật","Không - Ngoài tầm kiểm soát (Uncontrollable)","Team Duyệt / Chính sách",0,0,0,0],["2.3.2 Không thể cấp/chuyển quyền Admin do không xác minh được chủ sở hữu","2.3 Quy định Tài khoản \u0026 Bảo mật","Không - Ngoài tầm kiểm soát (Uncontrollable)","Team Duyệt / Chính sách",0,0,0,0],["3.1.1 Lỗi hệ thống Mini Page / Kịch bản tin nhắn / Form diện rộng","3.1 Lỗi nền tảng Ads \u0026 Mini Page","Không - Ngoài tầm kiểm soát (Uncontrollable)","Hệ thống / Tech \u0026 Product",0,0,0,0],["3.1.2 Lỗi giao diện tạo/chỉnh sửa QC hoặc hiển thị báo cáo không đồng bộ","3.1 Lỗi nền tảng Ads \u0026 Mini Page","Không - Ngoài tầm kiểm soát (Uncontrollable)","Hệ thống / Tech \u0026 Product",0,0,0,0],["3.2.1 Cổng thanh toán / Ngân hàng treo giao dịch nạp tiền chưa cộng số dư","3.2 Lỗi cổng thanh toán \u0026 Đồng bộ","Không - Ngoài tầm kiểm soát (Uncontrollable)","Kế toán / Ngân hàng",1,0.166667,1,0],["3.3.1 Hệ thống ZBS gửi muộn nhiều ngày sau tương tác hoặc bắn trùng","3.3 Lỗi hệ thống khảo sát (ZBS/PBX)","Không - Không hợp lệ/Bấm nhầm (Invalid)","Hệ thống / Tech \u0026 Product",0,0,0,0],["3.3.2 Lỗi kỹ thuật hệ thống chấm sao CloudPBX (rớt phím, gửi nhầm vé)","3.3 Lỗi hệ thống khảo sát (ZBS/PBX)","Không - Không hợp lệ/Bấm nhầm (Invalid)","Hệ thống / Tech \u0026 Product",0,0,0,0],["4.1.1 Team Duyệt xử lý quá lâu (\u003e24-48h) sau khi CS chuyển đúng quy trình","4.1 Team Duyệt / Kiểm duyệt","Không - Ngoài tầm kiểm soát (Uncontrollable)","Team Duyệt / Chính sách",1,0.166667,0,1],["4.2.1 Team Kỹ thuật phản hồi chậm / chưa xử lý dứt điểm ticket chuyển lên","4.2 Team Kỹ thuật (Tech/Product)","Không - Ngoài tầm kiểm soát (Uncontrollable)","Hệ thống / Tech \u0026 Product",0,0,0,0],["4.3.1 Team Kế toán đối soát hoàn tiền / xuất VAT / kiểm tra UNC chậm","4.3 Team Kế toán / Đối soát","Không - Ngoài tầm kiểm soát (Uncontrollable)","Kế toán / Ngân hàng",0,0,0,0],["4.4.1 Direct / NA / Agency chậm phản hồi hoặc bàn giao thông tin KH thiếu","4.4 Team Direct / NA / Agency","Không - Ngoài tầm kiểm soát (Uncontrollable)","Direct / NA / Agency",0,0,0,0],["5.1.1 KH đòi duyệt gấp ngoài SLA, bỏ qua giấy phép hoặc cam kết đơn hàng","5.1 Kỳ vọng ngoài phạm vi hỗ trợ","Không - Ngoài tầm kiểm soát (Uncontrollable)","Khách hàng",0,0,0,0],["5.1.2 KH phàn nàn chất lượng Lead/hiệu quả thị trường ngoài tầm kiểm soát CS","5.1 Kỳ vọng ngoài phạm vi hỗ trợ","Không - Ngoài tầm kiểm soát (Uncontrollable)","Khách hàng",0,0,0,0],["5.1.3 KH không hợp tác cung cấp thông tin/ảnh lỗi để kiểm tra","5.1 Kỳ vọng ngoài phạm vi hỗ trợ","Không - Ngoài tầm kiểm soát (Uncontrollable)","Khách hàng",0,0,0,0],["5.2.1 KH bấm nhầm phím/sao (comment khen nhưng chọn 1★/2★)","5.2 Bấm nhầm / Trùng lặp đánh giá","Không - Không hợp lệ/Bấm nhầm (Invalid)","Khách hàng",1,0.166667,1,0],["5.2.2 Một sự vụ KH mở nhiều vé trùng và đánh giá 1★/2★ lặp lại","5.2 Bấm nhầm / Trùng lặp đánh giá","Không - Không hợp lệ/Bấm nhầm (Invalid)","Khách hàng",0,0,0,0],["5.2.3 KH cúp máy ngang khi chưa tư vấn / Không rõ lý do khi Agent đúng 100% SOP","5.2 Bấm nhầm / Trùng lặp đánh giá","Không - Không hợp lệ/Bấm nhầm (Invalid)","Khách hàng",0,0,0,0]]},"F":{"title":"F. PHÂN BỔ DSAT THEO NHÓM VẤN ĐỀ FRESHDESK CẤP 1","headers":["Nhóm Vấn đề Freshdesk Cấp 1","Tổng DSAT","Tỷ trọng (%)","Lỗi Agent (Có)","Ngoài kiểm soát","Bấm nhầm","Ưu tiên xử lý","Mức rủi ro"],"rows":[["Duyệt quảng cáo",2,0.333333,0,2,0,"Theo dõi","Cao"],["Nạp tiền và Hoá Đơn",2,0.333333,1,1,0,"Coaching nhóm lỗi","Cao"],["Thông báo lỗi",1,0.166667,1,0,0,"Coaching nhóm lỗi","Cao"],["Tài khoản quảng cáo",0,0,0,0,0,"Theo dõi","Cao"],["Vấn đề khác",0,0,0,0,0,"Theo dõi","Trung bình - Cao"],["Tối ưu Quảng cáo",0,0,0,0,0,"Theo dõi","Trung bình"],["Triển khai quảng cáo",1,0.166667,0,0,1,"Theo dõi","Trung bình"],["Tìm hiểu về Zalo Ads",0,0,0,0,0,"Theo dõi","Thấp"],["Sản phẩm khác",0,0,0,0,0,"Theo dõi","Thấp"],["Không xác định nhu cầu",0,0,0,0,0,"Theo dõi","Kiểm soát AF-03"]]},"G":{"title":"G. PHÂN BỔ DSAT THEO QUY TRÌNH / VẤN ĐỀ CẤP 3 (FRESHDESK)","headers":["Quy trình / Vấn đề Cấp 3 (Cấp 2 › Cấp 3)","Vấn đề Cấp 1","Tổng DSAT","Lỗi Agent (Có)","Ngoài kiểm soát","Bấm nhầm","% Lỗi Agent","Trạng thái"],"rows":[["Quảng cáo đúng nhưng bị từ chối sai › Kiểm tra quảng cáo","Duyệt quảng cáo",1,0,1,0,0,"Cải tiến Chính sách/HT"],["Quảng cáo đúng nhưng bị từ chối sai › Xác minh dấu hiệu từ chối sai","Duyệt quảng cáo",0,0,0,0,0,"-"],["Quảng cáo bị từ chối sai lý do › Đối chiếu lý do từ chối","Duyệt quảng cáo",0,0,0,0,0,"-"],["Quảng cáo bị dừng hoạt động › Kiểm tra nguyên nhân dừng","Duyệt quảng cáo",0,0,0,0,0,"-"],["Quảng cáo bị dừng hoạt động › Tư vấn khắc phục","Duyệt quảng cáo",0,0,0,0,0,"-"],["Thời gian duyệt quảng cáo › Báo bộ phận duyệt (quá hạn)","Duyệt quảng cáo",0,0,0,0,0,"-"],["Quảng cáo bị từ chối › Giải thích lỗi cho KH","Duyệt quảng cáo",1,0,1,0,0,"Cải tiến Chính sách/HT"],["Quảng cáo form bị từ chối › Giải thích policy cho KH","Duyệt quảng cáo",0,0,0,0,0,"-"],["Quảng cáo OA bị từ chối › Giải thích lỗi cho KH","Duyệt quảng cáo",0,0,0,0,0,"-"],["Quảng cáo Video bị từ chối › Tư vấn chỉnh sửa nội dung","Duyệt quảng cáo",0,0,0,0,0,"-"],["Quảng cáo Display bị từ chối › Tư vấn chỉnh sửa nội dung","Duyệt quảng cáo",0,0,0,0,0,"-"],["Quảng bá bị từ chối (dừng hoạt động) › Giải thích policy cho KH","Duyệt quảng cáo",0,0,0,0,0,"-"],["Không có link quảng cáo › KH không cung cấp link","Duyệt quảng cáo",0,0,0,0,0,"-"],["Rút/Chuyển tiền trong tài khoản › Điều 5.4 / Kiểm tra điều kiện hoàn tiền","Nạp tiền và Hoá Đơn",1,1,0,0,1,"Rà soát SOP \u0026 KB"],["Nạp trực tuyến chưa cập nhật › Xác minh \u0026 Thu thập thông tin giao dịch","Nạp tiền và Hoá Đơn",0,0,0,0,0,"-"],["Chuyển khoản chưa cập nhật › Xác minh \u0026 Thu thập thông tin giao dịch","Nạp tiền và Hoá Đơn",1,0,1,0,0,"Cải tiến Chính sách/HT"],["Lỗi nạp tiền › Thu thập thông tin liên quan đến lỗi","Nạp tiền và Hoá Đơn",0,0,0,0,0,"-"],["Hóa đơn › Hướng dẫn điều chỉnh – xuất lại hóa đơn","Nạp tiền và Hoá Đơn",0,0,0,0,0,"-"],["Hóa đơn › Tư vấn thời gian nhận hóa đơn","Nạp tiền và Hoá Đơn",0,0,0,0,0,"-"],["Hóa đơn › Xác định nhu cầu hỗ trợ","Nạp tiền và Hoá Đơn",0,0,0,0,0,"-"],["Phí duy trì tài khoản › Giải thích quy định phí duy trì","Nạp tiền và Hoá Đơn",0,0,0,0,0,"-"],["Hướng dẫn nạp tiền › Hướng dẫn thao tác nạp tiền","Nạp tiền và Hoá Đơn",0,0,0,0,0,"-"],["Lỗi Mini Page / Kịch bản tin nhắn › Tư vấn KH chỉnh sửa","Thông báo lỗi",1,1,0,0,1,"Rà soát SOP \u0026 KB"],["Lỗi Form Ads › Thu thập thông tin liên quan đến lỗi","Thông báo lỗi",0,0,0,0,0,"-"],["Lỗi cập nhật thông tin quảng cáo › Thu thập thông tin liên quan đến lỗi","Thông báo lỗi",0,0,0,0,0,"-"],["Lỗi báo cáo › Thu thập thông tin liên quan đến lỗi","Thông báo lỗi",0,0,0,0,0,"-"],["Lỗi tạo nhóm đối tượng quảng cáo › Thu thập thông tin liên quan đến lỗi","Thông báo lỗi",0,0,0,0,0,"-"],["Lỗi đặt giá thầu và thời gian › Thu thập thông tin liên quan đến lỗi","Thông báo lỗi",0,0,0,0,0,"-"],["Tài khoản bị khóa / Vô hiệu hóa › Kiểm tra \u0026 Giải thích nguyên nhân","Tài khoản quảng cáo",0,0,0,0,0,"-"],["Phân quyền / Chuyển quyền Admin › Hướng dẫn phân quyền \u0026 xác minh chủ TK","Tài khoản quảng cáo",0,0,0,0,0,"-"],["Xác minh / Tạo mới tài khoản › Hướng dẫn thao tác trên hệ thống","Tài khoản quảng cáo",0,0,0,0,0,"-"],["Quảng cáo không hiệu quả › Khai thác lý do KH đánh giá không hiệu quả","Tối ưu Quảng cáo",0,0,0,0,0,"-"],["Quảng cáo không phân phối › Đề xuất tăng giá thầu","Tối ưu Quảng cáo",0,0,0,0,0,"-"],["Hướng dẫn tối ưu quảng cáo › Kiểm tra tình trạng quảng cáo","Tối ưu Quảng cáo",0,0,0,0,0,"-"],["Quảng bá không phân phối › Đề xuất mở rộng target","Tối ưu Quảng cáo",0,0,0,0,0,"-"],["Hướng dẫn tạo quảng cáo › Hướng dẫn chi tiết các bước","Triển khai quảng cáo",1,0,0,1,0,"Cải tiến Chính sách/HT"],["Thông số quản lý quảng cáo › Giải thích các thông số quản lý quảng cáo","Triển khai quảng cáo",0,0,0,0,0,"-"],["Các hình thức tính phí › Giới thiệu hình thức tính phí","Triển khai quảng cáo",0,0,0,0,0,"-"],["Tư vấn về giấy phép › Tư vấn giấy phép cần chuẩn bị","Tìm hiểu về Zalo Ads",0,0,0,0,0,"-"],["Chính sách/Quy định về quảng cáo › Tư vấn chính sách – quy định QC","Tìm hiểu về Zalo Ads",0,0,0,0,0,"-"],["Hình thức quảng cáo › Tư vấn hình thức quảng cáo phù hợp","Tìm hiểu về Zalo Ads",0,0,0,0,0,"-"],["Tổng quan về quảng cáo › Tìm hiểu nhu cầu KH","Tìm hiểu về Zalo Ads",0,0,0,0,0,"-"],["Zalo Official Account › Điều hướng bộ phận phụ trách","Sản phẩm khác",0,0,0,0,0,"-"],["Zalo Business Solutions (ZBS) › Điều hướng bộ phận phụ trách","Sản phẩm khác",0,0,0,0,0,"-"],["KH không cung cấp thông tin › (không có cấp 3)","Không xác định nhu cầu",0,0,0,0,0,"-"]]},"H1":{"id":"H1","kind":"int","title":"H1. TỔNG LƯỢT KHẢO SÁT (1★–5★) THEO TỪNG AGENT QUA 55 TUẦN (TỰ ĐỘNG TỪ SHEET 3)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,3,1,0,1,0,1,0],[2026,51,3,0,1,0,1,0,1],[2026,52,0,0,0,0,0,0,0],[2027,1,0,0,0,0,0,0,0],[2027,2,0,0,0,0,0,0,0],[2027,3,0,0,0,0,0,0,0],[2027,4,0,0,0,0,0,0,0],[2027,5,0,0,0,0,0,0,0],[2027,6,0,0,0,0,0,0,0],[2027,7,0,0,0,0,0,0,0],[2027,8,0,0,0,0,0,0,0],[2027,9,0,0,0,0,0,0,0],[2027,10,0,0,0,0,0,0,0],[2027,11,0,0,0,0,0,0,0],[2027,12,0,0,0,0,0,0,0],[2027,13,0,0,0,0,0,0,0],[2027,14,0,0,0,0,0,0,0],[2027,15,0,0,0,0,0,0,0],[2027,16,0,0,0,0,0,0,0],[2027,17,0,0,0,0,0,0,0],[2027,18,0,0,0,0,0,0,0],[2027,19,0,0,0,0,0,0,0],[2027,20,0,0,0,0,0,0,0],[2027,21,0,0,0,0,0,0,0],[2027,22,0,0,0,0,0,0,0],[2027,23,0,0,0,0,0,0,0],[2027,24,0,0,0,0,0,0,0],[2027,25,0,0,0,0,0,0,0],[2027,26,0,0,0,0,0,0,0],[2027,27,0,0,0,0,0,0,0],[2027,28,0,0,0,0,0,0,0],[2027,29,0,0,0,0,0,0,0],[2027,30,0,0,0,0,0,0,0],[2027,31,0,0,0,0,0,0,0],[2027,32,0,0,0,0,0,0,0],[2027,33,0,0,0,0,0,0,0],[2027,34,0,0,0,0,0,0,0],[2027,35,0,0,0,0,0,0,0],[2027,36,0,0,0,0,0,0,0],[2027,37,0,0,0,0,0,0,0],[2027,38,0,0,0,0,0,0,0],[2027,39,0,0,0,0,0,0,0],[2027,40,0,0,0,0,0,0,0],[2027,41,0,0,0,0,0,0,0],[2027,42,0,0,0,0,0,0,0],[2027,43,0,0,0,0,0,0,0],[2027,44,0,0,0,0,0,0,0],[2027,45,0,0,0,0,0,0,0],[2027,46,0,0,0,0,0,0,0],[2027,47,0,0,0,0,0,0,0],[2027,48,0,0,0,0,0,0,0],[2027,49,0,0,0,0,0,0,0],[2027,50,0,0,0,0,0,0,0],[2027,51,0,0,0,0,0,0,0],[2027,52,0,0,0,0,0,0,0]],"footer":["TỔNG / TB","55 Tuần",6,1,1,1,1,1,1]},"H2":{"id":"H2","kind":"int","title":"H2. SỐ LƯỢT CSAT HÀI LÒNG (4★–5★) THEO TỪNG AGENT QUA 55 TUẦN (TỰ ĐỘNG TỪ SHEET 3)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,0,0,0,0,0,0,0],[2026,51,0,0,0,0,0,0,0],[2026,52,0,0,0,0,0,0,0],[2027,1,0,0,0,0,0,0,0],[2027,2,0,0,0,0,0,0,0],[2027,3,0,0,0,0,0,0,0],[2027,4,0,0,0,0,0,0,0],[2027,5,0,0,0,0,0,0,0],[2027,6,0,0,0,0,0,0,0],[2027,7,0,0,0,0,0,0,0],[2027,8,0,0,0,0,0,0,0],[2027,9,0,0,0,0,0,0,0],[2027,10,0,0,0,0,0,0,0],[2027,11,0,0,0,0,0,0,0],[2027,12,0,0,0,0,0,0,0],[2027,13,0,0,0,0,0,0,0],[2027,14,0,0,0,0,0,0,0],[2027,15,0,0,0,0,0,0,0],[2027,16,0,0,0,0,0,0,0],[2027,17,0,0,0,0,0,0,0],[2027,18,0,0,0,0,0,0,0],[2027,19,0,0,0,0,0,0,0],[2027,20,0,0,0,0,0,0,0],[2027,21,0,0,0,0,0,0,0],[2027,22,0,0,0,0,0,0,0],[2027,23,0,0,0,0,0,0,0],[2027,24,0,0,0,0,0,0,0],[2027,25,0,0,0,0,0,0,0],[2027,26,0,0,0,0,0,0,0],[2027,27,0,0,0,0,0,0,0],[2027,28,0,0,0,0,0,0,0],[2027,29,0,0,0,0,0,0,0],[2027,30,0,0,0,0,0,0,0],[2027,31,0,0,0,0,0,0,0],[2027,32,0,0,0,0,0,0,0],[2027,33,0,0,0,0,0,0,0],[2027,34,0,0,0,0,0,0,0],[2027,35,0,0,0,0,0,0,0],[2027,36,0,0,0,0,0,0,0],[2027,37,0,0,0,0,0,0,0],[2027,38,0,0,0,0,0,0,0],[2027,39,0,0,0,0,0,0,0],[2027,40,0,0,0,0,0,0,0],[2027,41,0,0,0,0,0,0,0],[2027,42,0,0,0,0,0,0,0],[2027,43,0,0,0,0,0,0,0],[2027,44,0,0,0,0,0,0,0],[2027,45,0,0,0,0,0,0,0],[2027,46,0,0,0,0,0,0,0],[2027,47,0,0,0,0,0,0,0],[2027,48,0,0,0,0,0,0,0],[2027,49,0,0,0,0,0,0,0],[2027,50,0,0,0,0,0,0,0],[2027,51,0,0,0,0,0,0,0],[2027,52,0,0,0,0,0,0,0]],"footer":["TỔNG / TB","55 Tuần",0,0,0,0,0,0,0]},"H3":{"id":"H3","kind":"pct","title":"H3. THEO DÕI % CSAT THEO TỪNG AGENT QUA 55 TUẦN (= H2 / H1)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,0,0,null,0,null,0,null],[2026,51,0,null,0,null,0,null,0],[2026,52,null,null,null,null,null,null,null],[2027,1,null,null,null,null,null,null,null],[2027,2,null,null,null,null,null,null,null],[2027,3,null,null,null,null,null,null,null],[2027,4,null,null,null,null,null,null,null],[2027,5,null,null,null,null,null,null,null],[2027,6,null,null,null,null,null,null,null],[2027,7,null,null,null,null,null,null,null],[2027,8,null,null,null,null,null,null,null],[2027,9,null,null,null,null,null,null,null],[2027,10,null,null,null,null,null,null,null],[2027,11,null,null,null,null,null,null,null],[2027,12,null,null,null,null,null,null,null],[2027,13,null,null,null,null,null,null,null],[2027,14,null,null,null,null,null,null,null],[2027,15,null,null,null,null,null,null,null],[2027,16,null,null,null,null,null,null,null],[2027,17,null,null,null,null,null,null,null],[2027,18,null,null,null,null,null,null,null],[2027,19,null,null,null,null,null,null,null],[2027,20,null,null,null,null,null,null,null],[2027,21,null,null,null,null,null,null,null],[2027,22,null,null,null,null,null,null,null],[2027,23,null,null,null,null,null,null,null],[2027,24,null,null,null,null,null,null,null],[2027,25,null,null,null,null,null,null,null],[2027,26,null,null,null,null,null,null,null],[2027,27,null,null,null,null,null,null,null],[2027,28,null,null,null,null,null,null,null],[2027,29,null,null,null,null,null,null,null],[2027,30,null,null,null,null,null,null,null],[2027,31,null,null,null,null,null,null,null],[2027,32,null,null,null,null,null,null,null],[2027,33,null,null,null,null,null,null,null],[2027,34,null,null,null,null,null,null,null],[2027,35,null,null,null,null,null,null,null],[2027,36,null,null,null,null,null,null,null],[2027,37,null,null,null,null,null,null,null],[2027,38,null,null,null,null,null,null,null],[2027,39,null,null,null,null,null,null,null],[2027,40,null,null,null,null,null,null,null],[2027,41,null,null,null,null,null,null,null],[2027,42,null,null,null,null,null,null,null],[2027,43,null,null,null,null,null,null,null],[2027,44,null,null,null,null,null,null,null],[2027,45,null,null,null,null,null,null,null],[2027,46,null,null,null,null,null,null,null],[2027,47,null,null,null,null,null,null,null],[2027,48,null,null,null,null,null,null,null],[2027,49,null,null,null,null,null,null,null],[2027,50,null,null,null,null,null,null,null],[2027,51,null,null,null,null,null,null,null],[2027,52,null,null,null,null,null,null,null]],"footer":["TỔNG / TB","55 Tuần",0,0,0,0,0,0,0]},"H4":{"id":"H4","kind":"int","title":"H4. THEO DÕI TỔNG SỐ CA DSAT (1★+2★) THEO TỪNG AGENT QUA 55 TUẦN (TỰ ĐỘNG TỪ SHEET 3)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,3,1,0,1,0,1,0],[2026,51,3,0,1,0,1,0,1],[2026,52,0,0,0,0,0,0,0],[2027,1,0,0,0,0,0,0,0],[2027,2,0,0,0,0,0,0,0],[2027,3,0,0,0,0,0,0,0],[2027,4,0,0,0,0,0,0,0],[2027,5,0,0,0,0,0,0,0],[2027,6,0,0,0,0,0,0,0],[2027,7,0,0,0,0,0,0,0],[2027,8,0,0,0,0,0,0,0],[2027,9,0,0,0,0,0,0,0],[2027,10,0,0,0,0,0,0,0],[2027,11,0,0,0,0,0,0,0],[2027,12,0,0,0,0,0,0,0],[2027,13,0,0,0,0,0,0,0],[2027,14,0,0,0,0,0,0,0],[2027,15,0,0,0,0,0,0,0],[2027,16,0,0,0,0,0,0,0],[2027,17,0,0,0,0,0,0,0],[2027,18,0,0,0,0,0,0,0],[2027,19,0,0,0,0,0,0,0],[2027,20,0,0,0,0,0,0,0],[2027,21,0,0,0,0,0,0,0],[2027,22,0,0,0,0,0,0,0],[2027,23,0,0,0,0,0,0,0],[2027,24,0,0,0,0,0,0,0],[2027,25,0,0,0,0,0,0,0],[2027,26,0,0,0,0,0,0,0],[2027,27,0,0,0,0,0,0,0],[2027,28,0,0,0,0,0,0,0],[2027,29,0,0,0,0,0,0,0],[2027,30,0,0,0,0,0,0,0],[2027,31,0,0,0,0,0,0,0],[2027,32,0,0,0,0,0,0,0],[2027,33,0,0,0,0,0,0,0],[2027,34,0,0,0,0,0,0,0],[2027,35,0,0,0,0,0,0,0],[2027,36,0,0,0,0,0,0,0],[2027,37,0,0,0,0,0,0,0],[2027,38,0,0,0,0,0,0,0],[2027,39,0,0,0,0,0,0,0],[2027,40,0,0,0,0,0,0,0],[2027,41,0,0,0,0,0,0,0],[2027,42,0,0,0,0,0,0,0],[2027,43,0,0,0,0,0,0,0],[2027,44,0,0,0,0,0,0,0],[2027,45,0,0,0,0,0,0,0],[2027,46,0,0,0,0,0,0,0],[2027,47,0,0,0,0,0,0,0],[2027,48,0,0,0,0,0,0,0],[2027,49,0,0,0,0,0,0,0],[2027,50,0,0,0,0,0,0,0],[2027,51,0,0,0,0,0,0,0],[2027,52,0,0,0,0,0,0,0]],"footer":["TỔNG / TB","55 Tuần",6,1,1,1,1,1,1]},"H5":{"id":"H5","kind":"pct","title":"H5. THEO DÕI % DSAT THEO TỪNG AGENT QUA 55 TUẦN (= H4 / H1)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,1,1,null,1,null,1,null],[2026,51,1,null,1,null,1,null,1],[2026,52,null,null,null,null,null,null,null],[2027,1,null,null,null,null,null,null,null],[2027,2,null,null,null,null,null,null,null],[2027,3,null,null,null,null,null,null,null],[2027,4,null,null,null,null,null,null,null],[2027,5,null,null,null,null,null,null,null],[2027,6,null,null,null,null,null,null,null],[2027,7,null,null,null,null,null,null,null],[2027,8,null,null,null,null,null,null,null],[2027,9,null,null,null,null,null,null,null],[2027,10,null,null,null,null,null,null,null],[2027,11,null,null,null,null,null,null,null],[2027,12,null,null,null,null,null,null,null],[2027,13,null,null,null,null,null,null,null],[2027,14,null,null,null,null,null,null,null],[2027,15,null,null,null,null,null,null,null],[2027,16,null,null,null,null,null,null,null],[2027,17,null,null,null,null,null,null,null],[2027,18,null,null,null,null,null,null,null],[2027,19,null,null,null,null,null,null,null],[2027,20,null,null,null,null,null,null,null],[2027,21,null,null,null,null,null,null,null],[2027,22,null,null,null,null,null,null,null],[2027,23,null,null,null,null,null,null,null],[2027,24,null,null,null,null,null,null,null],[2027,25,null,null,null,null,null,null,null],[2027,26,null,null,null,null,null,null,null],[2027,27,null,null,null,null,null,null,null],[2027,28,null,null,null,null,null,null,null],[2027,29,null,null,null,null,null,null,null],[2027,30,null,null,null,null,null,null,null],[2027,31,null,null,null,null,null,null,null],[2027,32,null,null,null,null,null,null,null],[2027,33,null,null,null,null,null,null,null],[2027,34,null,null,null,null,null,null,null],[2027,35,null,null,null,null,null,null,null],[2027,36,null,null,null,null,null,null,null],[2027,37,null,null,null,null,null,null,null],[2027,38,null,null,null,null,null,null,null],[2027,39,null,null,null,null,null,null,null],[2027,40,null,null,null,null,null,null,null],[2027,41,null,null,null,null,null,null,null],[2027,42,null,null,null,null,null,null,null],[2027,43,null,null,null,null,null,null,null],[2027,44,null,null,null,null,null,null,null],[2027,45,null,null,null,null,null,null,null],[2027,46,null,null,null,null,null,null,null],[2027,47,null,null,null,null,null,null,null],[2027,48,null,null,null,null,null,null,null],[2027,49,null,null,null,null,null,null,null],[2027,50,null,null,null,null,null,null,null],[2027,51,null,null,null,null,null,null,null],[2027,52,null,null,null,null,null,null,null]],"footer":["TỔNG / TB","55 Tuần",1,1,1,1,1,1,1]},"H6":{"id":"H6","kind":"int","title":"H6. THEO DÕI DSAT LỖI AGENT (CONTROLLABLE) THEO TỪNG AGENT QUA 55 TUẦN (TỰ ĐỘNG TỪ SHEET 3)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,2,0,0,1,0,1,0],[2026,51,0,0,0,0,0,0,0],[2026,52,0,0,0,0,0,0,0],[2027,1,0,0,0,0,0,0,0],[2027,2,0,0,0,0,0,0,0],[2027,3,0,0,0,0,0,0,0],[2027,4,0,0,0,0,0,0,0],[2027,5,0,0,0,0,0,0,0],[2027,6,0,0,0,0,0,0,0],[2027,7,0,0,0,0,0,0,0],[2027,8,0,0,0,0,0,0,0],[2027,9,0,0,0,0,0,0,0],[2027,10,0,0,0,0,0,0,0],[2027,11,0,0,0,0,0,0,0],[2027,12,0,0,0,0,0,0,0],[2027,13,0,0,0,0,0,0,0],[2027,14,0,0,0,0,0,0,0],[2027,15,0,0,0,0,0,0,0],[2027,16,0,0,0,0,0,0,0],[2027,17,0,0,0,0,0,0,0],[2027,18,0,0,0,0,0,0,0],[2027,19,0,0,0,0,0,0,0],[2027,20,0,0,0,0,0,0,0],[2027,21,0,0,0,0,0,0,0],[2027,22,0,0,0,0,0,0,0],[2027,23,0,0,0,0,0,0,0],[2027,24,0,0,0,0,0,0,0],[2027,25,0,0,0,0,0,0,0],[2027,26,0,0,0,0,0,0,0],[2027,27,0,0,0,0,0,0,0],[2027,28,0,0,0,0,0,0,0],[2027,29,0,0,0,0,0,0,0],[2027,30,0,0,0,0,0,0,0],[2027,31,0,0,0,0,0,0,0],[2027,32,0,0,0,0,0,0,0],[2027,33,0,0,0,0,0,0,0],[2027,34,0,0,0,0,0,0,0],[2027,35,0,0,0,0,0,0,0],[2027,36,0,0,0,0,0,0,0],[2027,37,0,0,0,0,0,0,0],[2027,38,0,0,0,0,0,0,0],[2027,39,0,0,0,0,0,0,0],[2027,40,0,0,0,0,0,0,0],[2027,41,0,0,0,0,0,0,0],[2027,42,0,0,0,0,0,0,0],[2027,43,0,0,0,0,0,0,0],[2027,44,0,0,0,0,0,0,0],[2027,45,0,0,0,0,0,0,0],[2027,46,0,0,0,0,0,0,0],[2027,47,0,0,0,0,0,0,0],[2027,48,0,0,0,0,0,0,0],[2027,49,0,0,0,0,0,0,0],[2027,50,0,0,0,0,0,0,0],[2027,51,0,0,0,0,0,0,0],[2027,52,0,0,0,0,0,0,0]],"footer":["TỔNG / TB","55 Tuần",2,0,0,1,0,1,0]},"H7":{"id":"H7","kind":"pct","title":"H7. THEO DÕI TỶ LỆ % DSAT LỖI AGENT / TỔNG DSAT THEO TỪNG AGENT QUA 55 TUẦN (= H6 / H4)","headers":["Năm","Tuần","Toàn Team","Hanhkdm","Duyentk","Tuyenvm","Mylch","Baodq3","Tultc5"],"rows":[[2026,50,0.666667,0,null,1,null,1,null],[2026,51,0,null,0,null,0,null,0],[2026,52,null,null,null,null,null,null,null],[2027,1,null,null,null,null,null,null,null],[2027,2,null,null,null,null,null,null,null],[2027,3,null,null,null,null,null,null,null],[2027,4,null,null,null,null,null,null,null],[2027,5,null,null,null,null,null,null,null],[2027,6,null,null,null,null,null,null,null],[2027,7,null,null,null,null,null,null,null],[2027,8,null,null,null,null,null,null,null],[2027,9,null,null,null,null,null,null,null],[2027,10,null,null,null,null,null,null,null],[2027,11,null,null,null,null,null,null,null],[2027,12,null,null,null,null,null,null,null],[2027,13,null,null,null,null,null,null,null],[2027,14,null,null,null,null,null,null,null],[2027,15,null,null,null,null,null,null,null],[2027,16,null,null,null,null,null,null,null],[2027,17,null,null,null,null,null,null,null],[2027,18,null,null,null,null,null,null,null],[2027,19,null,null,null,null,null,null,null],[2027,20,null,null,null,null,null,null,null],[2027,21,null,null,null,null,null,null,null],[2027,22,null,null,null,null,null,null,null],[2027,23,null,null,null,null,null,null,null],[2027,24,null,null,null,null,null,null,null],[2027,25,null,null,null,null,null,null,null],[2027,26,null,null,null,null,null,null,null],[2027,27,null,null,null,null,null,null,null],[2027,28,null,null,null,null,null,null,null],[2027,29,null,null,null,null,null,null,null],[2027,30,null,null,null,null,null,null,null],[2027,31,null,null,null,null,null,null,null],[2027,32,null,null,null,null,null,null,null],[2027,33,null,null,null,null,null,null,null],[2027,34,null,null,null,null,null,null,null],[2027,35,null,null,null,null,null,null,null],[2027,36,null,null,null,null,null,null,null],[2027,37,null,null,null,null,null,null,null],[2027,38,null,null,null,null,null,null,null],[2027,39,null,null,null,null,null,null,null],[2027,40,null,null,null,null,null,null,null],[2027,41,null,null,null,null,null,null,null],[2027,42,null,null,null,null,null,null,null],[2027,43,null,null,null,null,null,null,null],[2027,44,null,null,null,null,null,null,null],[2027,45,null,null,null,null,null,null,null],[2027,46,null,null,null,null,null,null,null],[2027,47,null,null,null,null,null,null,null],[2027,48,null,null,null,null,null,null,null],[2027,49,null,null,null,null,null,null,null],[2027,50,null,null,null,null,null,null,null],[2027,51,null,null,null,null,null,null,null],[2027,52,null,null,null,null,null,null,null]],"footer":["TỔNG / TB","55 Tuần",0.333333,0,0,1,0,1,0]},"H8":{"id":"H8","kind":"team_s8","title":"H8. TỔNG HỢP CHỈ SỐ TOÀN TEAM XUYÊN SUỐT 55 TUẦN (50/2026 – 52/2027)","headers":["Năm","Tuần","Tổng vé QA","QA Score TB (%)","% Đạt QA","Tổng khảo sát","Số lượt CSAT","% CSAT","Tổng DSAT","% DSAT","DSAT Lỗi Agent"],"rows":[[2026,50,4,0.848125,0.75,3,0,0,3,1,2],[2026,51,3,0.55,0.333333,3,0,0,3,1,0],[2026,52,1,0.88,1,0,0,null,0,null,0],[2027,1,0,0,0,0,0,null,0,null,0],[2027,2,0,0,0,0,0,null,0,null,0],[2027,3,0,0,0,0,0,null,0,null,0],[2027,4,0,0,0,0,0,null,0,null,0],[2027,5,0,0,0,0,0,null,0,null,0],[2027,6,0,0,0,0,0,null,0,null,0],[2027,7,0,0,0,0,0,null,0,null,0],[2027,8,0,0,0,0,0,null,0,null,0],[2027,9,0,0,0,0,0,null,0,null,0],[2027,10,0,0,0,0,0,null,0,null,0],[2027,11,0,0,0,0,0,null,0,null,0],[2027,12,0,0,0,0,0,null,0,null,0],[2027,13,0,0,0,0,0,null,0,null,0],[2027,14,0,0,0,0,0,null,0,null,0],[2027,15,0,0,0,0,0,null,0,null,0],[2027,16,0,0,0,0,0,null,0,null,0],[2027,17,0,0,0,0,0,null,0,null,0],[2027,18,0,0,0,0,0,null,0,null,0],[2027,19,0,0,0,0,0,null,0,null,0],[2027,20,0,0,0,0,0,null,0,null,0],[2027,21,0,0,0,0,0,null,0,null,0],[2027,22,0,0,0,0,0,null,0,null,0],[2027,23,0,0,0,0,0,null,0,null,0],[2027,24,0,0,0,0,0,null,0,null,0],[2027,25,0,0,0,0,0,null,0,null,0],[2027,26,0,0,0,0,0,null,0,null,0],[2027,27,0,0,0,0,0,null,0,null,0],[2027,28,0,0,0,0,0,null,0,null,0],[2027,29,0,0,0,0,0,null,0,null,0],[2027,30,0,0,0,0,0,null,0,null,0],[2027,31,0,0,0,0,0,null,0,null,0],[2027,32,0,0,0,0,0,null,0,null,0],[2027,33,0,0,0,0,0,null,0,null,0],[2027,34,0,0,0,0,0,null,0,null,0],[2027,35,0,0,0,0,0,null,0,null,0],[2027,36,0,0,0,0,0,null,0,null,0],[2027,37,0,0,0,0,0,null,0,null,0],[2027,38,0,0,0,0,0,null,0,null,0],[2027,39,0,0,0,0,0,null,0,null,0],[2027,40,0,0,0,0,0,null,0,null,0],[2027,41,0,0,0,0,0,null,0,null,0],[2027,42,0,0,0,0,0,null,0,null,0],[2027,43,0,0,0,0,0,null,0,null,0],[2027,44,0,0,0,0,0,null,0,null,0],[2027,45,0,0,0,0,0,null,0,null,0],[2027,46,0,0,0,0,0,null,0,null,0],[2027,47,0,0,0,0,0,null,0,null,0],[2027,48,0,0,0,0,0,null,0,null,0],[2027,49,0,0,0,0,0,null,0,null,0],[2027,50,0,0,0,0,0,null,0,null,0],[2027,51,0,0,0,0,0,null,0,null,0],[2027,52,0,0,0,0,0,null,0,null,0]],"footer":["TỔNG / TB","55 Tuần",8,0.759375,0.625,6,0,0,6,1,2]}}};
+let currentAgent = 'Toàn Team';
+let hideZeroDetail = false;
+let w55Group = 'all';
 
-const pct = v => (v === null || v === undefined || v === "") ? "–" : (v * 100).toFixed(1) + "%";
-const num = v => (v === null || v === undefined) ? "0" : Number(v).toLocaleString("vi-VN");
+function isNum(v) { return typeof v === 'number' && !isNaN(v); }
+function esc(v) {
+  if (v === null || v === undefined) return '-';
+  return String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function fmtPct(v) { return isNum(v) ? (v * 100).toFixed(1) + '%' : (v === null || v === '' ? '-' : esc(v)); }
+function fmtInt(v) { return isNum(v) ? Math.round(v).toLocaleString('vi-VN') : (v === null || v === '' ? '-' : esc(v)); }
+function fmtDec(v) { return isNum(v) ? Number(v.toFixed(2)).toLocaleString('vi-VN') : (v === null || v === '' ? '-' : esc(v)); }
+
+function badgeCls(text) {
+  const t = String(text || '').toLowerCase();
+  if (!t || t === '-') return 'b-muted';
+  if (t.includes('xuất sắc') || t.includes('đạt chuẩn') || t.includes('ổn định') || t.includes('tốt') || t.includes('khớp')) return 'b-ok';
+  if (t.includes('cảnh báo') || t.includes('kèm cặp') || t.includes('cần đào tạo') || t.includes('chưa đạt') || t.includes('cần coaching') || t.includes('kỷ luật') || t.includes('cao')) return 'b-bad';
+  if (t.includes('chưa đủ') || t.includes('cần') || t.includes('nhắc') || t.includes('tồn') || t.includes('theo dõi') || t.includes('rải rác') || t.includes('trung bình') || t.includes('ưu tiên')) return 'b-warn';
+  return 'b-info';
+}
+
+function renderBadge(v) {
+  if (v === null || v === undefined || v === '') return '<span class="badge b-muted">-</span>';
+  return `<span class="badge ${badgeCls(v)}">${esc(v)}</span>`;
+}
+
+function isTotalLabel(v) {
+  const s = String(v || '').toUpperCase();
+  return s.startsWith('TỔNG') || s.startsWith('TRUNG BÌNH');
+}
+
+function formatCell(val, kind) {
+  if (val === null || val === undefined || val === '') return '-';
+  if (kind === 'pct') return fmtPct(val);
+  if (kind === 'int') return fmtInt(val);
+  if (kind === 'badge') return renderBadge(val);
+  return esc(val);
+}
+
+function buildGenericTable(tblObj, colSpecs, opts = {}) {
+  if (!tblObj) return '';
+  let rows = tblObj.rows || [];
+  if (opts.filterText) {
+    const q = opts.filterText.toLowerCase();
+    rows = rows.filter(r => r.some(c => String(c || '').toLowerCase().includes(q)));
+  }
+  if (opts.nonZeroCol !== undefined && hideZeroDetail) {
+    rows = rows.filter(r => Number(r[opts.nonZeroCol] || 0) > 0);
+  }
+  const hlAgentCol = opts.agentColStart !== undefined ? DATA.agents.indexOf(currentAgent) : -1;
+  let html = '<table><thead><tr>';
+  (tblObj.headers || []).forEach((h, i) => {
+    const spec = colSpecs[i] || {};
+    const cls = [];
+    if (spec.num) cls.push('num');
+    if (hlAgentCol >= 0 && i === opts.agentColStart + hlAgentCol) cls.push('hl-col');
+    html += `<th class="${cls.join(' ')}">${esc(h)}</th>`;
+  });
+  html += '</tr></thead><tbody>';
+  if (rows.length === 0) {
+    html += `<tr><td colspan="${(tblObj.headers||[]).length}" style="text-align:center;color:var(--muted);padding:16px">Không có dòng phù hợp bộ lọc.</td></tr>`;
+  } else {
+    rows.forEach(r => {
+      const firstCell = String(r[0] || '');
+      const isTot = isTotalLabel(firstCell);
+      const isHlRow = (opts.agentNameCol !== undefined && currentAgent !== 'Toàn Team' && String(r[opts.agentNameCol] || '') === currentAgent);
+      html += `<tr class="${isTot ? 'total-row' : ''} ${isHlRow ? 'hl-row' : ''}">`;
+      r.forEach((cell, i) => {
+        const spec = colSpecs[i] || {};
+        const cls = [];
+        if (spec.num) cls.push('num');
+        if (spec.nowrap) cls.push('nowrap');
+        if (hlAgentCol >= 0 && i === opts.agentColStart + hlAgentCol) cls.push('hl-col');
+        html += `<td class="${cls.join(' ')}">${formatCell(cell, spec.type)}</td>`;
+      });
+      html += '</tr>';
+    });
+  }
+  html += '</tbody></table>';
+  return html;
+}
 
 function init() {
-  document.getElementById("metaLine").textContent =
-    `Cập nhật từ Excel: ${DATA.generatedAt} | Tuần lấy mẫu hiện tại: W${DATA.currentWeek}/${DATA.currentYear} | 55 tuần (50/2026 – 52/2027)`;
-  const sel = document.getElementById("agentSelect");
-  ["Toàn Team", ...DATA.agents.map(a => a.name)].forEach(n => {
-    const o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o);
+  const sel = document.getElementById('agentSelect');
+  ['Toàn Team', ...DATA.agents].forEach(a => {
+    const opt = document.createElement('option');
+    opt.value = a; opt.textContent = a;
+    sel.appendChild(opt);
   });
-  sel.addEventListener("change", renderAll);
-  document.getElementById("weekMode").addEventListener("change", renderAll);
-  renderStaticTabs();
+  sel.onchange = e => { currentAgent = e.target.value; renderAll(); };
+  document.getElementById('weekMode').onchange = () => renderW55();
+  document.getElementById('metaLine').textContent =
+    `Xuất lúc: ${DATA.generatedAt} | Tuần cấu hình hiện tại (Sheet 6): Tuần ${DATA.currentWeek}/${DATA.currentYear} | Đầy đủ bảng & biểu đồ Sheet 7 + Sheet 8`;
   renderAll();
 }
 
-function switchTab(id, btn) {
-  ["overview","qa","dsat"].forEach(t => document.getElementById("tab-"+t).classList.add("hidden"));
-  document.getElementById("tab-"+id).classList.remove("hidden");
-  document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
-  btn.classList.add("active");
+function toggleZeroRows() {
+  hideZeroDetail = !hideZeroDetail;
+  const b = document.getElementById('hideZeroBtn');
+  b.textContent = hideZeroDetail ? 'Chỉ hiện dòng > 0 (Đang bật)' : 'Hiện cả dòng = 0';
+  renderS7H(); renderS8E3(); renderS8G();
+}
+
+function switchTab(name, btn) {
+  ['s7', 's8', 'w55'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== name));
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
 }
 
 function renderAll() {
-  const entity = document.getElementById("agentSelect").value;
-  const mode = document.getElementById("weekMode").value;
-  document.getElementById("tblEntityLbl").textContent = entity;
-
-  const rows = DATA.weekly.filter(w => {
-    if (mode === "all55") return true;
-    const e = w.entities[entity];
-    return e.audit > 0 || e.surveys > 0 || e.dsatCnt > 0;
-  });
-
-  // Aggregate KPIs for selected entity
-  let totAudit = 0, qaSum = 0, qaN = 0, passW = 0, totErr = 0, totSurv = 0, totCsat45 = 0, totDsat = 0, totDsatAg = 0;
-  DATA.weekly.forEach(w => {
-    const e = w.entities[entity];
-    totAudit += e.audit;
-    if (e.audit > 0 && e.qaScore !== null) { qaSum += e.qaScore * e.audit; qaN += e.audit; }
-    if (e.audit > 0 && e.passQa !== null) { passW += e.passQa * e.audit; }
-    totErr += e.errCnt; totSurv += e.surveys; totCsat45 += e.csat45; totDsat += e.dsatCnt; totDsatAg += e.dsatAg;
-  });
-  const avgQa = qaN ? qaSum / qaN : null;
-  const avgPass = qaN ? passW / qaN : null;
-  const csatPct = totSurv ? totCsat45 / totSurv : null;
-  const dsatPct = totSurv ? totDsat / totSurv : null;
-
-  document.getElementById("kpiGrid").innerHTML = [
-    { lbl: "QA Score TB", val: pct(avgQa), hint: "Target >= 90.0%", badge: avgQa >= 0.9 ? ["Đạt","b-ok"] : avgQa === null ? ["Chưa có","b-info"] : ["Cần cải thiện","b-warn"] },
-    { lbl: "% Đạt QA (>=85%)", val: pct(avgPass), hint: "Target >= 85.0%", badge: avgPass >= 0.85 ? ["Đạt","b-ok"] : avgPass === null ? ["Chưa có","b-info"] : ["Chưa đạt","b-bad"] },
-    { lbl: "Tổng vé Daily Audit", val: num(totAudit), hint: `Tổng Error Code: ${num(totErr)}`, badge: ["30–35 vé/tuần","b-info"] },
-    { lbl: "% CSAT (4★–5★)", val: pct(csatPct), hint: `${num(totCsat45)} / ${num(totSurv)} khảo sát`, badge: csatPct >= 0.9 ? ["Tốt","b-ok"] : csatPct === null ? ["Chờ 4–5★","b-info"] : ["Theo dõi","b-warn"] },
-    { lbl: "% DSAT (1★–2★)", val: pct(dsatPct), hint: `Tổng DSAT: ${num(totDsat)} ca`, badge: dsatPct !== null && dsatPct <= 0.05 ? ["Ổn định","b-ok"] : ["Audit 100%","b-warn"] },
-    { lbl: "DSAT Lỗi Agent", val: num(totDsatAg), hint: "Tính KPI (Coaching 48h)", badge: totDsatAg === 0 ? ["0 lỗi","b-ok"] : ["Cần Coaching","b-bad"] }
-  ].map(k => `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="hint"><span class="badge ${k.badge[1]}">${k.badge[0]}</span> ${k.hint}</div></div>`).join("");
-
-  renderTrendChart(rows, entity);
-
-  let tbl = `<thead><tr><th>Năm</th><th>Tuần</th><th class="num">Audit QA</th><th class="num">QA Score</th><th class="num">% Đạt QA</th><th class="num">Lỗi (Err)</th><th class="num">Khảo sát (1-5★)</th><th class="num">CSAT (4-5★)</th><th class="num">% CSAT</th><th class="num">DSAT (1-2★)</th><th class="num">% DSAT</th><th class="num">DSAT Lỗi Agent</th></tr></thead><tbody>`;
-  rows.forEach(w => {
-    const e = w.entities[entity];
-    tbl += `<tr>
-      <td>${w.year}</td><td><strong>${w.week}</strong></td>
-      <td class="num">${num(e.audit)}</td>
-      <td class="num"><strong>${pct(e.qaScore)}</strong></td>
-      <td class="num">${pct(e.passQa)}</td>
-      <td class="num">${num(e.errCnt)}</td>
-      <td class="num">${num(e.surveys)}</td>
-      <td class="num">${num(e.csat45)}</td>
-      <td class="num">${pct(e.csatPct)}</td>
-      <td class="num">${num(e.dsatCnt)}</td>
-      <td class="num">${pct(e.dsatPct)}</td>
-      <td class="num">${e.dsatAg > 0 ? `<span class="badge b-bad">${e.dsatAg}</span>` : "0"}</td>
-    </tr>`;
-  });
-  document.getElementById("weeklyTable").innerHTML = tbl + "</tbody>";
+  renderSheet7();
+  renderSheet8();
+  renderW55();
 }
 
-function renderTrendChart(rows, entity) {
-  const box = document.getElementById("trendChart");
-  if (!rows.length) { box.innerHTML = "<p style='color:#64748b'>Chưa có dữ liệu.</p>"; return; }
-  const W = Math.max(760, rows.length * 46), H = 240, padL = 44, padR = 20, padT = 18, padB = 34;
-  const plotW = W - padL - padR, plotH = H - padT - padB;
-  const xAt = i => rows.length === 1 ? padL + plotW/2 : padL + (i / (rows.length - 1)) * plotW;
-  const yAt = v => padT + (1 - Math.max(0, Math.min(1, v))) * plotH;
-
-  let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
-  [0, 0.25, 0.5, 0.75, 0.85, 1].forEach(g => {
-    const y = yAt(g);
-    const dash = g === 0.85 ? 'stroke-dasharray="4 4" stroke="#94a3b8"' : 'stroke="#e2e8f0"';
-    svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" ${dash} stroke-width="1"/>`;
-    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(g*100)}%</text>`;
-  });
-
-  const series = [
-    { key: "qaScore", color: "#0068ff", name: "QA Score" },
-    { key: "passQa",  color: "#16a34a", name: "% Đạt QA" },
-    { key: "csatPct", color: "#0ea5a4", name: "% CSAT" },
-    { key: "dsatPct", color: "#dc2626", name: "% DSAT" }
+// ---------- SHEET 7 ----------
+function renderSheet7() {
+  const s7 = DATA.s7;
+  // KPI cards from A
+  const rA = s7.A.rows;
+  const cards = [
+    { lbl: 'Tổng vé Daily đã Audit', val: fmtInt(rA[0]?.[2]), hint: `Target tuần: ${fmtInt(rA[0]?.[3])} | ${rA[0]?.[4] || ''}`, c: '#0068ff' },
+    { lbl: '% Tuân thủ (% Đạt QA)', val: fmtPct(rA[6]?.[2]), hint: `Target >= ${fmtPct(rA[6]?.[3])} | ${rA[6]?.[4] || ''}`, c: '#16a34a' },
+    { lbl: 'Điểm QA Trung bình (%)', val: fmtPct(rA[7]?.[2]), hint: `Target >= ${fmtPct(rA[7]?.[3])} | ${rA[7]?.[4] || ''}`, c: '#0ea5a4' },
+    { lbl: 'Không đạt / Auto-Fail', val: `${fmtInt(rA[4]?.[2])} / ${fmtInt(rA[5]?.[2])}`, hint: `Coaching 48h: ${rA[4]?.[4] || ''} | AF: ${rA[5]?.[4] || ''}`, c: '#dc2626' },
+    { lbl: '% Hoàn thành Review (24h)', val: fmtPct(rA[8]?.[2]), hint: `Target: ${fmtPct(rA[8]?.[3])} | ${rA[8]?.[4] || ''}`, c: '#d97706' },
+    { lbl: '% Hoàn thành Coaching (48h)', val: fmtPct(rA[9]?.[2]), hint: `Target: ${fmtPct(rA[9]?.[3])} | ${rA[9]?.[4] || ''}`, c: '#7c3aed' }
   ];
-  series.forEach(s => {
-    let pts = [], circles = "";
-    rows.forEach((w, i) => {
-      const val = w.entities[entity][s.key];
-      if (val !== null && val !== undefined && val !== "") {
-        const x = xAt(i), y = yAt(val);
-        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
-        circles += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${s.color}" stroke="#fff" stroke-width="1.5"><title>Tuần ${w.label} – ${s.name}: ${(val*100).toFixed(1)}%</title></circle>`;
-      }
-    });
-    if (pts.length > 1) svg += `<polyline fill="none" stroke="${s.color}" stroke-width="2.2" points="${pts.join(" ")}"/>`;
-    svg += circles;
-  });
+  document.getElementById('s7KpiGrid').innerHTML = cards.map(k =>
+    `<div class="kpi" style="border-top-color:${k.c}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="hint">${esc(k.hint)}</div></div>`
+  ).join('');
 
-  rows.forEach((w, i) => {
-    if (rows.length <= 20 || i % 3 === 0) {
-      svg += `<text x="${xAt(i)}" y="${H-10}" text-anchor="middle" font-size="10" fill="#475569">${w.label}</text>`;
+  // Charts S7
+  drawS7Chart1();
+  drawS7Chart2();
+  drawS7Chart3();
+  drawS7Chart4();
+
+  // Tables S7 A..H
+  document.getElementById('s7TitleA').textContent = s7.A.title;
+  document.getElementById('s7TableA').innerHTML = buildGenericTable(s7.A, [
+    {nowrap:true},{}, {num:true, type:'auto'}, {num:true, type:'auto'}, {type:'badge'}
+  ]);
+  // Format percentage rows 6..9 nicely in Table A
+  const tblA = document.querySelectorAll('#s7TableA tbody tr');
+  [6,7,8,9].forEach(idx => {
+    if (tblA[idx]) {
+      const r = s7.A.rows[idx];
+      tblA[idx].cells[2].textContent = fmtPct(r[2]);
+      tblA[idx].cells[3].textContent = fmtPct(r[3]);
     }
   });
-  box.innerHTML = svg + "</svg>";
+
+  document.getElementById('s7TitleB').textContent = s7.B.title;
+  document.getElementById('s7TableB').innerHTML = buildGenericTable(s7.B, [
+    {nowrap:true},{}, {num:true,type:'int'}, {num:true,type:'int'}, {num:true,type:'int'}, {num:true,type:'int'}, {num:true,type:'int'}, {num:true,type:'pct'}, {num:true,type:'pct'}, {num:true,type:'pct'}
+  ]);
+
+  document.getElementById('s7TitleC').textContent = s7.C.title;
+  document.getElementById('s7TableC').innerHTML = buildGenericTable(s7.C, [
+    {nowrap:true},{nowrap:true},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'pct'},{num:true,type:'int'},{type:'badge'}
+  ], { agentNameCol: 0 });
+
+  document.getElementById('s7TitleD').textContent = s7.D.title;
+  document.getElementById('s7TableD').innerHTML = buildGenericTable(s7.D, [
+    {nowrap:true},{},{num:true,type:'pct'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'pct'},{type:'badge'}
+  ]);
+
+  document.getElementById('s7TitleE').textContent = s7.E.title;
+  document.getElementById('s7TableE').innerHTML = buildGenericTable(s7.E, [
+    {num:true,type:'int'},{nowrap:true},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'pct'},{num:true,type:'int'},{}
+  ]);
+
+  document.getElementById('s7TitleF').textContent = s7.F.title;
+  document.getElementById('s7TableF').innerHTML = buildGenericTable(s7.F, [
+    {},{nowrap:true},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'},{type:'badge'},{nowrap:true},{}
+  ]);
+
+  document.getElementById('s7TitleG').textContent = s7.G.title;
+  document.getElementById('s7TableG').innerHTML = buildGenericTable(s7.G, [
+    {},{nowrap:true},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'},{type:'badge'},{}
+  ], { agentColStart: 3 });
+
+  renderS7H();
 }
 
-function renderStaticTabs() {
-  // Agent QA Table
-  let h = `<thead><tr><th>Agent</th><th>Trạng thái</th><th class="num">Định mức</th><th class="num">Audit</th><th class="num">QA Score</th><th class="num">% Đạt QA</th><th class="num">Lỗi</th><th>Đánh giá</th></tr></thead><tbody>`;
-  DATA.agents.forEach(a => {
-    const cls = a.afCnt > 0 || (a.qaScore !== null && a.qaScore < 0.85) ? "b-bad" : "b-ok";
-    h += `<tr><td><strong>${a.name}</strong></td><td>${a.status}</td><td class="num">${a.quota}</td><td class="num">${a.audit}</td><td class="num"><strong>${pct(a.qaScore)}</strong></td><td class="num">${pct(a.passQa)}</td><td class="num">${a.errCnt}</td><td><span class="badge ${cls}">${a.action}</span></td></tr>`;
-  });
-  document.getElementById("agentQaTable").innerHTML = h + "</tbody>";
+function renderS7H() {
+  const s7 = DATA.s7;
+  document.getElementById('s7TitleH').textContent = s7.H.title;
+  const q = document.getElementById('searchS7H').value.trim();
+  document.getElementById('s7TableH').innerHTML = buildGenericTable(s7.H, [
+    {nowrap:true},{},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'pct'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{}
+  ], { filterText: q, nonZeroCol: 2 });
+}
 
-  // Channel Table
-  let ch = `<thead><tr><th>Kênh</th><th class="num">Audit QA</th><th class="num">% Đạt QA</th><th class="num">QA Score</th><th class="num">DSAT (1-2★)</th><th class="num">DSAT Lỗi Agent</th></tr></thead><tbody>`;
-  DATA.channels.forEach(c => {
-    ch += `<tr><td><strong>${c.channel}</strong></td><td class="num">${c.audit}</td><td class="num">${pct(c.passQa)}</td><td class="num">${pct(c.qaScore)}</td><td class="num">${c.dsatTot}</td><td class="num">${c.dsatAgent}</td></tr>`;
+// ---------- SHEET 7 SVG CHARTS ----------
+function drawS7Chart1() {
+  const rows = DATA.s7.C.rows.slice(0, 6);
+  const W = 540, H = 220, padL = 42, padR = 16, padT = 18, padB = 38;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:440px">`;
+  [0,0.25,0.5,0.75,1].forEach(p => {
+    const y = padT + ih*(1-p);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(p*100)}%</text>`;
   });
-  document.getElementById("channelTable").innerHTML = ch + "</tbody>";
+  const step = iw / rows.length;
+  rows.forEach((r, idx) => {
+    const xMid = padL + step*(idx+0.5);
+    const qa = Number(r[8] || 0), pass = Number(r[9] || 0);
+    const h1 = ih*qa, h2 = ih*pass;
+    const isHl = (currentAgent === r[0]);
+    svg += `<rect x="${xMid-18}" y="${padT+ih-h1}" width="16" height="${h1}" rx="3" fill="${isHl?'#003d99':'#0068ff'}"><title>${r[0]} QA Score: ${(qa*100).toFixed(1)}%</title></rect>`;
+    svg += `<text x="${xMid-10}" y="${padT+ih-h1-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0068ff">${Math.round(qa*100)}%</text>`;
+    svg += `<rect x="${xMid+2}" y="${padT+ih-h2}" width="16" height="${h2}" rx="3" fill="#16a34a"><title>${r[0]} % Đạt QA: ${(pass*100).toFixed(1)}%</title></rect>`;
+    svg += `<text x="${xMid+10}" y="${padT+ih-h2-4}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16a34a">${Math.round(pass*100)}%</text>`;
+    svg += `<text x="${xMid}" y="${H-16}" text-anchor="middle" font-size="11" font-weight="${isHl?'800':'600'}" fill="${isHl?'#0052cc':'#1e293b'}">${esc(r[0])}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('s7Chart1').innerHTML = svg;
+}
 
-  // Criteria Table
-  let cr = `<thead><tr><th>Mã</th><th>Tiêu chí</th><th class="num">Trọng số</th><th class="num">Yes</th><th class="num">P1/P2/No</th><th class="num">% Có lỗi</th><th>Trạng thái</th></tr></thead><tbody>`;
-  DATA.criteria.forEach(c => {
-    const cls = c.errPct >= 0.3 ? "b-bad" : c.errPct >= 0.15 ? "b-warn" : "b-ok";
-    cr += `<tr><td><strong>${c.code}</strong></td><td style="white-space:normal;min-width:190px">${c.name}</td><td class="num">${pct(c.weight)}</td><td class="num">${c.yes}</td><td class="num">${c.p1}/${c.p2}/${c.no}</td><td class="num">${pct(c.errPct)}</td><td><span class="badge ${cls}">${c.alert}</span></td></tr>`;
+function drawS7Chart2() {
+  const rows = DATA.s7.D.rows;
+  const W = 540, rowH = 26, padL = 72, padR = 52, padT = 10, padB = 14;
+  const H = padT + padB + rows.length * rowH;
+  const iw = W - padL - padR;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:440px">`;
+  rows.forEach((r, idx) => {
+    const y = padT + idx*rowH;
+    const errPct = Number(r[9] || 0);
+    const barW = iw * Math.min(1, errPct);
+    const col = errPct >= 0.4 ? '#dc2626' : (errPct >= 0.2 ? '#f59e0b' : '#0ea5a4');
+    svg += `<text x="${padL-8}" y="${y+16}" text-anchor="end" font-size="11" font-weight="700" fill="#14365d">${esc(r[0])}</text>`;
+    svg += `<rect x="${padL}" y="${y+5}" width="${iw}" height="14" rx="4" fill="#f1f5f9"/>`;
+    svg += `<rect x="${padL}" y="${y+5}" width="${barW}" height="14" rx="4" fill="${col}"><title>${r[0]} - ${r[1]}: ${(errPct*100).toFixed(1)}%</title></rect>`;
+    svg += `<text x="${padL+barW+6}" y="${y+16}" font-size="10.5" font-weight="700" fill="#1e293b">${(errPct*100).toFixed(1)}%</text>`;
   });
-  document.getElementById("criteriaTable").innerHTML = cr + "</tbody>";
+  svg += `</svg>`;
+  document.getElementById('s7Chart2').innerHTML = svg;
+}
 
-  // Errors Table
-  const activeErrs = DATA.errors.filter(e => e.total > 0).sort((a,b) => b.total - a.total);
-  let er = `<thead><tr><th>Mã lỗi</th><th>Nhóm</th><th class="num">Số lượt</th><th>Mức độ</th><th>Agent nhiều nhất</th></tr></thead><tbody>`;
-  (activeErrs.length ? activeErrs : DATA.errors.slice(0,8)).forEach(e => {
-    const cls = e.sev === "Điểm liệt" || e.sev === "Cao" ? "b-bad" : e.sev === "Trung bình" ? "b-warn" : "b-info";
-    er += `<tr><td style="white-space:normal;min-width:210px">${e.code}</td><td>${e.group}</td><td class="num"><strong>${e.total}</strong></td><td><span class="badge ${cls}">${e.sev}</span></td><td>${e.topAg}</td></tr>`;
+function drawS7Chart3() {
+  const rows = DATA.s7.E.rows;
+  const W = 540, H = 220, padL = 42, padR = 24, padT = 18, padB = 36;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:440px">`;
+  [0,0.25,0.5,0.75,1].forEach(p => {
+    const y = padT + ih*(1-p);
+    svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" font-size="10" fill="#64748b">${Math.round(p*100)}%</text>`;
   });
-  document.getElementById("errorTable").innerHTML = er + "</tbody>";
+  const step = iw / Math.max(1, rows.length);
+  const maxAud = Math.max(1, ...rows.map(r => Number(r[2] || 0)));
+  const pts = (colIdx) => rows.map((r,i) => {
+    const x = padL + step*(i+0.5);
+    const y = padT + ih*(1 - Number(r[colIdx] || 0));
+    return `${x},${y}`;
+  }).join(' ');
+  rows.forEach((r,i) => {
+    const x = padL + step*(i+0.5);
+    const aud = Number(r[2] || 0);
+    const bh = (aud / maxAud) * (ih * 0.45);
+    svg += `<rect x="${x-12}" y="${padT+ih-bh}" width="24" height="${bh}" rx="3" fill="#fef3c7" stroke="#f59e0b"/>`;
+    svg += `<text x="${x}" y="${H-14}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">W${r[0]} (${aud}v)</text>`;
+  });
+  svg += `<polyline fill="none" stroke="#0068ff" stroke-width="2.5" points="${pts(7)}"/>`;
+  svg += `<polyline fill="none" stroke="#16a34a" stroke-width="2.5" points="${pts(6)}"/>`;
+  rows.forEach((r,i) => {
+    const x = padL + step*(i+0.5);
+    const yQa = padT + ih*(1 - Number(r[7] || 0));
+    const yPass = padT + ih*(1 - Number(r[6] || 0));
+    svg += `<circle cx="${x}" cy="${yQa}" r="4" fill="#0068ff"><title>W${r[0]} QA TB: ${fmtPct(r[7])}</title></circle>`;
+    svg += `<circle cx="${x}" cy="${yPass}" r="4" fill="#16a34a"><title>W${r[0]} % Đạt QA: ${fmtPct(r[6])}</title></circle>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('s7Chart3').innerHTML = svg;
+}
 
-  // DSAT KPIs
-  const tk = DATA.teamKpi;
-  document.getElementById("dsatKpis").innerHTML = [
-    { lbl: "Tổng DSAT (1★+2★)", val: num(tk.dsatTotal), hint: "Audit 100%", badge: ["SLA <= 48h","b-info"] },
-    { lbl: "Đúng hạn SLA 48h", val: pct(tk.dsatSla), hint: "Target >= 95%", badge: tk.dsatSla >= 0.95 ? ["Đạt","b-ok"] : ["Cần đẩy nhanh","b-warn"] },
-    { lbl: "Lỗi Agent (Controllable)", val: num(tk.dsatAgent), hint: "Tính KPI cá nhân", badge: ["Coaching 48h","b-bad"] },
-    { lbl: "Ngoài kiểm soát", val: num(tk.dsatUnctl), hint: "Miễn trừ KPI", badge: ["Chính sách/Team/HT","b-info"] },
-    { lbl: "Invalid / Bấm nhầm", val: num(tk.dsatInv), hint: "Loại trừ KPI", badge: ["Miễn trừ","b-ok"] }
-  ].map(k => `<div class="kpi"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="hint"><span class="badge ${k.badge[1]}">${k.badge[0]}</span> ${k.hint}</div></div>`).join("");
+function drawS7Chart4() {
+  const rows = DATA.s7.F.rows.slice(0, -1).filter(r => Number(r[7] || 0) > 0);
+  if (rows.length === 0) {
+    document.getElementById('s7Chart4').innerHTML = '<div style="padding:20px;color:var(--muted)">Chưa có Error Code phát sinh trong kỳ.</div>';
+    return;
+  }
+  const W = 540, rowH = 26, padL = 78, padR = 54, padT = 10, padB = 14;
+  const H = padT + padB + rows.length * rowH;
+  const iw = W - padL - padR;
+  const maxV = Math.max(1, ...rows.map(r => Number(r[7] || 0)));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:440px">`;
+  rows.forEach((r, idx) => {
+    const y = padT + idx*rowH;
+    const code = String(r[0] || '').split('|')[0].trim();
+    const v = Number(r[7] || 0);
+    const bw = (v / maxV) * iw;
+    const col = code.includes('AF') ? '#dc2626' : '#0068ff';
+    svg += `<text x="${padL-8}" y="${y+16}" text-anchor="end" font-size="11" font-weight="700" fill="#14365d">${esc(code)}</text>`;
+    svg += `<rect x="${padL}" y="${y+5}" width="${iw}" height="14" rx="4" fill="#f1f5f9"/>`;
+    svg += `<rect x="${padL}" y="${y+5}" width="${bw}" height="14" rx="4" fill="${col}"><title>${esc(r[0])}: ${v} lượt (${fmtPct(r[8])})</title></rect>`;
+    svg += `<text x="${padL+bw+6}" y="${y+16}" font-size="10.5" font-weight="700" fill="#1e293b">${v} (${fmtPct(r[8])})</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('s7Chart4').innerHTML = svg;
+}
 
-  // Agent DSAT Table
-  let ad = `<thead><tr><th>Agent</th><th class="num">Tổng DSAT</th><th class="num">1★ / 2★</th><th class="num">Lỗi Agent</th><th class="num">Ngoài KS</th><th class="num">Bấm nhầm</th></tr></thead><tbody>`;
-  DATA.agents.forEach(a => {
-    ad += `<tr><td><strong>${a.name}</strong></td><td class="num">${a.dsatTot}</td><td class="num">${a.dsat1} / ${a.dsat2}</td><td class="num">${a.dsatAgent > 0 ? `<span class="badge b-bad">${a.dsatAgent}</span>` : "0"}</td><td class="num">${a.dsatUnctl}</td><td class="num">${a.dsatInv}</td></tr>`;
-  });
-  document.getElementById("agentDsatTable").innerHTML = ad + "</tbody>";
+// ---------- SHEET 8 ----------
+function renderSheet8() {
+  const s8 = DATA.s8;
+  const rA = s8.A.rows;
+  const cards = [
+    { lbl: 'Tổng DSAT (1★ + 2★)', val: fmtInt(rA[0]?.[1]), hint: `1★: ${fmtInt(rA[1]?.[1])} (${fmtPct(rA[1]?.[2])}) | 2★: ${fmtInt(rA[2]?.[1])} (${fmtPct(rA[2]?.[2])})`, c: '#dc2626' },
+    { lbl: 'Audit Đúng hạn SLA <=48h', val: fmtPct(rA[3]?.[2]), hint: `${fmtInt(rA[3]?.[1])} ca đúng hạn | ${rA[3]?.[3] || ''}`, c: '#0068ff' },
+    { lbl: 'Lỗi Agent (Controllable)', val: fmtInt(rA[4]?.[1]), hint: `Tỷ trọng ${fmtPct(rA[4]?.[2])} | ${rA[4]?.[3] || ''}`, c: '#d97706' },
+    { lbl: 'Ngoài tầm kiểm soát', val: fmtInt(rA[5]?.[1]), hint: `Tỷ trọng ${fmtPct(rA[5]?.[2])} | ${rA[5]?.[3] || ''}`, c: '#0ea5a4' },
+    { lbl: 'Không hợp lệ / Bấm nhầm', val: fmtInt(rA[6]?.[1]), hint: `Tỷ trọng ${fmtPct(rA[6]?.[2])} | ${rA[6]?.[3] || ''}`, c: '#64748b' },
+    { lbl: '% Hoàn tất Action', val: fmtPct(rA[7]?.[2]), hint: `${fmtInt(rA[7]?.[1])} ca xong | ${rA[7]?.[3] || ''}`, c: '#16a34a' }
+  ];
+  document.getElementById('s8KpiGrid').innerHTML = cards.map(k =>
+    `<div class="kpi" style="border-top-color:${k.c}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="hint">${esc(k.hint)}</div></div>`
+  ).join('');
 
-  // Owner & L1 Table
-  let ow = `<thead><tr><th>Owner chịu trách nhiệm</th><th class="num">Tổng DSAT</th><th class="num">1★</th><th class="num">2★</th></tr></thead><tbody>`;
-  DATA.owners.forEach(o => {
-    ow += `<tr><td><strong>${o.owner}</strong></td><td class="num">${o.total}</td><td class="num">${o.star1}</td><td class="num">${o.star2}</td></tr>`;
-  });
-  ow += `<tr><th colspan="4">Nguồn gốc Level 1</th></tr>`;
-  DATA.dsatL1.forEach(l => {
-    ow += `<tr><td>${l.name}</td><td class="num">${l.total}</td><td class="num">${l.star1}</td><td class="num">${l.star2}</td></tr>`;
-  });
-  document.getElementById("ownerTable").innerHTML = ow + "</tbody>";
+  drawS8Chart1();
+  drawS8Chart2();
+  drawS8Chart3();
 
-  // DSAT Level 3 Table
-  let l3 = `<thead><tr><th>Lý do DSAT – Level 3</th><th>Level 2</th><th>Phân loại</th><th>Owner</th><th class="num">Số ca</th></tr></thead><tbody>`;
-  DATA.dsatL3.forEach(x => {
-    const cls = x.isAg.startsWith("Có") ? "b-bad" : x.isAg.includes("Invalid") ? "b-ok" : "b-info";
-    l3 += `<tr><td style="white-space:normal;min-width:260px">${x.l3}</td><td>${x.l2}</td><td><span class="badge ${cls}">${x.isAg}</span></td><td>${x.owner}</td><td class="num"><strong>${x.total}</strong></td></tr>`;
+  document.getElementById('s8TitleA').textContent = s8.A.title;
+  document.getElementById('s8TableA').innerHTML = buildGenericTable(s8.A, [
+    {nowrap:true},{num:true,type:'int'},{num:true,type:'pct'},{type:'badge'},{}
+  ]);
+
+  document.getElementById('s8TitleB').textContent = s8.B.title;
+  document.getElementById('s8TableB').innerHTML = buildGenericTable(s8.B, [
+    {nowrap:true},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'int'},{num:true,type:'int'},{}
+  ]);
+
+  document.getElementById('s8TitleC').textContent = s8.C.title;
+  document.getElementById('s8TableC').innerHTML = buildGenericTable(s8.C, [
+    {nowrap:true},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'}
+  ], { agentNameCol: 0 });
+
+  document.getElementById('s8TitleD').textContent = s8.D.title;
+  document.getElementById('s8TableD').innerHTML = buildGenericTable(s8.D, [
+    {nowrap:true},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'}
+  ]);
+
+  document.getElementById('s8TitleE1').textContent = s8.E1.title;
+  document.getElementById('s8TableE1').innerHTML = buildGenericTable(s8.E1, [
+    {nowrap:true},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'int'},{num:true,type:'int'},{}
+  ]);
+
+  document.getElementById('s8TitleE2').textContent = s8.E2.title;
+  document.getElementById('s8TableE2').innerHTML = buildGenericTable(s8.E2, [
+    {},{},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'int'},{type:'badge'}
+  ]);
+
+  document.getElementById('s8TitleF').textContent = s8.F.title;
+  document.getElementById('s8TableF').innerHTML = buildGenericTable(s8.F, [
+    {nowrap:true},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{type:'badge'},{type:'badge'}
+  ]);
+
+  renderS8E3();
+  renderS8G();
+}
+
+function renderS8E3() {
+  const s8 = DATA.s8;
+  document.getElementById('s8TitleE3').textContent = s8.E3.title;
+  const q = document.getElementById('searchS8E3').value.trim();
+  document.getElementById('s8TableE3').innerHTML = buildGenericTable(s8.E3, [
+    {},{},{},{nowrap:true},{num:true,type:'int'},{num:true,type:'pct'},{num:true,type:'int'},{num:true,type:'int'}
+  ], { filterText: q, nonZeroCol: 4 });
+}
+
+function renderS8G() {
+  const s8 = DATA.s8;
+  document.getElementById('s8TitleG').textContent = s8.G.title;
+  const q = document.getElementById('searchS8G').value.trim();
+  document.getElementById('s8TableG').innerHTML = buildGenericTable(s8.G, [
+    {},{nowrap:true},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'int'},{num:true,type:'pct'},{type:'badge'}
+  ], { filterText: q, nonZeroCol: 2 });
+}
+
+// ---------- SHEET 8 SVG CHARTS ----------
+function drawS8Chart1() {
+  const rows = DATA.s8.B.rows.slice(0, -1);
+  const W = 540, rowH = 30, padL = 165, padR = 72, padT = 10, padB = 14;
+  const H = padT + padB + rows.length * rowH;
+  const iw = W - padL - padR;
+  const maxV = Math.max(1, ...rows.map(r => Number(r[1] || 0)));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:440px">`;
+  rows.forEach((r, idx) => {
+    const y = padT + idx*rowH;
+    const v = Number(r[1] || 0);
+    const bw = (v / maxV) * iw;
+    const col = String(r[0]).includes('Agent') ? '#dc2626' : (String(r[0]).includes('Khách') ? '#64748b' : '#0068ff');
+    svg += `<text x="${padL-8}" y="${y+18}" text-anchor="end" font-size="11" font-weight="600" fill="#14365d">${esc(r[0])}</text>`;
+    svg += `<rect x="${padL}" y="${y+6}" width="${iw}" height="16" rx="4" fill="#f1f5f9"/>`;
+    svg += `<rect x="${padL}" y="${y+6}" width="${bw}" height="16" rx="4" fill="${col}"/>`;
+    svg += `<text x="${padL+bw+6}" y="${y+18}" font-size="10.5" font-weight="700" fill="#1e293b">${v} (${fmtPct(r[2])})</text>`;
   });
-  document.getElementById("dsatL3Table").innerHTML = l3 + "</tbody>";
+  svg += `</svg>`;
+  document.getElementById('s8Chart1').innerHTML = svg;
+}
+
+function drawS8Chart2() {
+  const rows = DATA.s8.C.rows.slice(0, 6);
+  const W = 540, H = 200, padL = 36, padR = 16, padT = 18, padB = 34;
+  const iw = W - padL - padR, ih = H - padT - padB;
+  const maxV = Math.max(1, ...rows.map(r => Number(r[1] || 0)));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:440px">`;
+  const step = iw / rows.length;
+  rows.forEach((r, idx) => {
+    const xMid = padL + step*(idx+0.5);
+    const ag = Number(r[4]||0), unc = Number(r[5]||0), inv = Number(r[6]||0);
+    let curY = padT + ih;
+    [[ag,'#dc2626','Lỗi Agent'],[unc,'#f59e0b','Ngoài KS'],[inv,'#94a3b8','Bấm nhầm']].forEach(([val,col,lbl]) => {
+      if (val > 0) {
+        const bh = (val/maxV)*ih;
+        curY -= bh;
+        svg += `<rect x="${xMid-18}" y="${curY}" width="36" height="${bh}" fill="${col}"><title>${r[0]} - ${lbl}: ${val}</title></rect>`;
+      }
+    });
+    const isHl = (currentAgent === r[0]);
+    svg += `<text x="${xMid}" y="${curY-4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${r[1]}</text>`;
+    svg += `<text x="${xMid}" y="${H-14}" text-anchor="middle" font-size="11" font-weight="${isHl?'800':'600'}" fill="${isHl?'#0052cc':'#1e293b'}">${esc(r[0])}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('s8Chart2').innerHTML = svg;
+}
+
+function drawS8Chart3() {
+  const rows = DATA.s8.E2.rows.filter(r => Number(r[2] || 0) > 0);
+  if (rows.length === 0) {
+    document.getElementById('s8Chart3').innerHTML = '<div style="padding:20px;color:var(--muted)">Chưa có dữ liệu DSAT Level 2.</div>';
+    return;
+  }
+  const W = 980, rowH = 26, padL = 260, padR = 80, padT = 10, padB = 14;
+  const H = padT + padB + rows.length * rowH;
+  const iw = W - padL - padR;
+  const maxV = Math.max(1, ...rows.map(r => Number(r[2] || 0)));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:600px">`;
+  rows.forEach((r, idx) => {
+    const y = padT + idx*rowH;
+    const v = Number(r[2] || 0);
+    const bw = (v / maxV) * iw;
+    const col = String(r[1]).startsWith('1.') ? '#dc2626' : (String(r[1]).startsWith('5.') ? '#64748b' : '#0ea5a4');
+    svg += `<text x="${padL-8}" y="${y+16}" text-anchor="end" font-size="11" font-weight="600" fill="#14365d">${esc(r[0])}</text>`;
+    svg += `<rect x="${padL}" y="${y+5}" width="${iw}" height="14" rx="4" fill="#f1f5f9"/>`;
+    svg += `<rect x="${padL}" y="${y+5}" width="${bw}" height="14" rx="4" fill="${col}"/>`;
+    svg += `<text x="${padL+bw+6}" y="${y+16}" font-size="10.5" font-weight="700" fill="#1e293b">${v} (${fmtPct(r[3])})</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById('s8Chart3').innerHTML = svg;
+}
+
+// ---------- TAB 3: 55 WEEKS (I1-I8 & H1-H8) ----------
+function setW55Group(g, btn) {
+  w55Group = g;
+  ['all','s7','s8'].forEach(k => document.getElementById('w55Filter-' + k).classList.toggle('active', k === g));
+  renderW55Matrices();
+}
+
+function getActiveWeekMask() {
+  const mode = document.getElementById('weekMode').value;
+  if (mode === 'all55') return new Array(55).fill(true);
+  const s7 = DATA.s7, s8 = DATA.s8;
+  return s7.I3.rows.map((_, idx) => {
+    const qaAud = Number(s7.I3.rows[idx]?.[2] || 0);
+    const errCnt = Number(s7.I4.rows[idx]?.[2] || 0);
+    const surv = Number(s8.H1.rows[idx]?.[2] || 0);
+    const dsat = Number(s8.H4.rows[idx]?.[2] || 0);
+    return (qaAud + errCnt + surv + dsat) > 0;
+  });
+}
+
+function renderW55() {
+  const mask = getActiveWeekMask();
+  const entIdx = currentAgent === 'Toàn Team' ? 2 : (3 + DATA.agents.indexOf(currentAgent));
+  document.getElementById('w55AgentLbl').textContent = currentAgent;
+  document.getElementById('w55SummaryLbl').textContent = currentAgent;
+
+  const s7 = DATA.s7, s8 = DATA.s8;
+  const pts = [];
+  for (let i = 0; i < 55; i++) {
+    if (!mask[i]) continue;
+    const yr = s7.I1.rows[i][0], wk = s7.I1.rows[i][1];
+    pts.push({
+      label: `${wk}/${yr}`,
+      qaScore: s7.I1.rows[i]?.[entIdx],
+      passQa:  s7.I2.rows[i]?.[entIdx],
+      audit:   s7.I3.rows[i]?.[entIdx],
+      err:     s7.I4.rows[i]?.[entIdx],
+      surv:    s8.H1.rows[i]?.[entIdx],
+      csat45:  s8.H2.rows[i]?.[entIdx],
+      csatPct: s8.H3.rows[i]?.[entIdx],
+      dsatCnt: s8.H4.rows[i]?.[entIdx],
+      dsatPct: s8.H5.rows[i]?.[entIdx],
+      dsatAg:  s8.H6.rows[i]?.[entIdx],
+      dsatAgPct: s8.H7.rows[i]?.[entIdx]
+    });
+  }
+
+  // Trend SVG
+  const box = document.getElementById('w55TrendChart');
+  if (pts.length === 0) {
+    box.innerHTML = '<div style="padding:20px;color:var(--muted)">Không có tuần dữ liệu.</div>';
+  } else {
+    const W = Math.max(760, pts.length * 64), H = 250, padL = 46, padR = 20, padT = 20, padB = 36;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    let svg = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`;
+    [0,0.25,0.5,0.75,1].forEach(p => {
+      const y = padT + ih*(1-p);
+      svg += `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"/>`;
+      svg += `<text x="${padL-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#64748b">${Math.round(p*100)}%</text>`;
+    });
+    const xAt = i => pts.length === 1 ? padL + iw/2 : padL + (i/(pts.length-1))*iw;
+    const yAt = v => padT + ih*(1-v);
+    pts.forEach((p,i) => {
+      svg += `<text x="${xAt(i)}" y="${H-12}" text-anchor="middle" font-size="10.5" fill="#475569">${p.label}</text>`;
+    });
+    [['qaScore','#0068ff','QA Score'],['passQa','#16a34a','% Đạt QA'],['csatPct','#0ea5a4','% CSAT'],['dsatPct','#dc2626','% DSAT']].forEach(([k,col,lbl]) => {
+      let d = '', circles = '';
+      pts.forEach((p,i) => {
+        if (isNum(p[k])) {
+          const x = xAt(i), y = yAt(p[k]);
+          d += (d ? ' L ' : 'M ') + x + ' ' + y;
+          circles += `<circle cx="${x}" cy="${y}" r="4.5" fill="${col}"><title>${p.label} ${lbl}: ${(p[k]*100).toFixed(1)}%</title></circle>`;
+        }
+      });
+      if (d) svg += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5"/>` + circles;
+    });
+    svg += `</svg>`;
+    box.innerHTML = svg;
+  }
+
+  // Personal / Team Summary Table
+  let sh = `<table><thead><tr>
+    <th class="num">Tuần/Năm</th><th class="num">Vé Audit QA</th><th class="num">QA Score (%)</th><th class="num">% Đạt QA</th>
+    <th class="num">Tổng Lỗi QA</th><th class="num">Khảo sát (1–5★)</th><th class="num">CSAT (4–5★)</th><th class="num">% CSAT</th>
+    <th class="num">DSAT (1–2★)</th><th class="num">% DSAT</th><th class="num">DSAT Lỗi Agent</th><th class="num">% Lỗi Agent/DSAT</th>
+  </tr></thead><tbody>`;
+  pts.forEach(p => {
+    sh += `<tr>
+      <td class="num"><strong>${p.label}</strong></td>
+      <td class="num">${fmtInt(p.audit)}</td><td class="num">${fmtPct(p.qaScore)}</td><td class="num">${fmtPct(p.passQa)}</td>
+      <td class="num">${fmtInt(p.err)}</td><td class="num">${fmtInt(p.surv)}</td><td class="num">${fmtInt(p.csat45)}</td>
+      <td class="num">${fmtPct(p.csatPct)}</td><td class="num">${fmtInt(p.dsatCnt)}</td><td class="num">${fmtPct(p.dsatPct)}</td>
+      <td class="num">${fmtInt(p.dsatAg)}</td><td class="num">${fmtPct(p.dsatAgPct)}</td>
+    </tr>`;
+  });
+  sh += '</tbody></table>';
+  document.getElementById('w55SummaryTable').innerHTML = sh;
+
+  renderW55Matrices();
+}
+
+function renderMatrixCard(sheetTag, m, mask) {
+  const isTeamTbl = (m.kind === 'team_s7' || m.kind === 'team_s8');
+  const hlIdx = (!isTeamTbl && currentAgent !== 'Toàn Team') ? (3 + DATA.agents.indexOf(currentAgent)) : -1;
+  let html = `<div class="card"><h2><span>${esc(m.title)}</span><span class="sec-tag">${sheetTag} · ${m.id}</span></h2><div class="table-wrap"><table><thead><tr>`;
+  m.headers.forEach((h, i) => {
+    html += `<th class="num ${i === hlIdx ? 'hl-col' : ''}">${esc(h)}</th>`;
+  });
+  html += '</tr></thead><tbody>';
+  m.rows.forEach((r, idx) => {
+    if (!mask[idx]) return;
+    html += '<tr>';
+    r.forEach((cell, cIdx) => {
+      let txt = '-';
+      if (cIdx <= 1) txt = fmtInt(cell);
+      else if (m.kind === 'pct') txt = fmtPct(cell);
+      else if (m.kind === 'int') txt = fmtInt(cell);
+      else if (m.kind === 'team_s7') txt = (cIdx === 6 || cIdx === 7 || cIdx === 9 || cIdx === 10) ? fmtPct(cell) : fmtInt(cell);
+      else if (m.kind === 'team_s8') txt = (cIdx === 3 || cIdx === 4 || cIdx === 7 || cIdx === 9) ? fmtPct(cell) : fmtInt(cell);
+      html += `<td class="num ${cIdx === hlIdx ? 'hl-col' : ''}">${txt}</td>`;
+    });
+    html += '</tr>';
+  });
+  (m.footer || []).forEach(r => {
+    html += '<tr class="total-row">';
+    r.forEach((cell, cIdx) => {
+      let txt = esc(cell);
+      if (cIdx >= 2) {
+        if (m.kind === 'pct') txt = fmtPct(cell);
+        else if (m.kind === 'int') txt = fmtInt(cell);
+        else if (m.kind === 'team_s7') txt = (cIdx === 6 || cIdx === 7 || cIdx === 9 || cIdx === 10) ? fmtPct(cell) : fmtInt(cell);
+        else if (m.kind === 'team_s8') txt = (cIdx === 3 || cIdx === 4 || cIdx === 7 || cIdx === 9) ? fmtPct(cell) : fmtInt(cell);
+      }
+      html += `<td class="num ${cIdx === hlIdx ? 'hl-col' : ''}">${txt}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table></div></div>';
+  return html;
+}
+
+function renderW55Matrices() {
+  const mask = getActiveWeekMask();
+  const s7List = ['I1','I2','I3','I4','I5','I6','I7','I8'].map(id => ['Sheet 7', DATA.s7[id]]);
+  const s8List = ['H1','H2','H3','H4','H5','H6','H7','H8'].map(id => ['Sheet 8', DATA.s8[id]]);
+  let list = [];
+  if (w55Group === 'all') list = [...s7List, ...s8List];
+  else if (w55Group === 's7') list = s7List;
+  else list = s8List;
+  document.getElementById('w55Matrices').innerHTML = list.map(([tag, m]) => renderMatrixCard(tag, m, mask)).join('');
 }
 
 init();
